@@ -557,7 +557,7 @@ RDBMS表中某列的数据类型，能存储的图像或文件的属性。
 用CAD生成的图形、图画、图表等的数字形式，如图文件或AutoCAD中的DWG文件。
 
 ### Calibration
-(blank)
+校准。选取属性值和计算参数以及使模型与现实情况相符合的过程；在路径选择和定位中，校准通常指指定并计算到达的阻抗大小和需求项目的值。
 
 ### Capacity
 容量。  
@@ -581,10 +581,10 @@ RDBMS表中某列的数据类型，能存储的图像或文件的属性。
 国际电报电话咨询委员会。CCITT是联合国设在日内瓦的国际通讯技术委员会。它负责提供关于数据接口、模数转换和数字网络的标准化的建议。
 
 ### CD-ROM
-(blank)
+只读光盘(Compact Disc Read-Only Memory)。一种只读的光学存储介质，其卷与文件结构由 ISO 9660 标准规定。
 
 ### Center
-(blank)
+中心。能提供资源或容积的离散点；在空间交互中，中心具有吸引力。
 
 ### CGAL
 计算几何算法库(Computational Geometry Algorithms Library)。是几个欧洲站点的一次合作尝试。其目标是把最重要的解决方案和方法开发成计算几何，以C++库的形式提供给工业界和学术界用户。
@@ -593,7 +593,7 @@ RDBMS表中某列的数据类型，能存储的图像或文件的属性。
 载列了计算几何的程序和软件包。
 
 ### CGM
-(blank)
+计算机图形元文件(Computer Graphics Metafile)。一种图形交换标准，即 ANSI X3.122-1986 与 ISO 8632-1986，面向图形输出文件格式。
 
 ### Chameleon
 Chameloen技术是网页地图领域一项革命性的进步，由DM Solutions开发，旨在创建高度定制化和适应性的环境，部署和管理网页地图应用。
@@ -602,7 +602,7 @@ Chameloen技术是网页地图领域一项革命性的进步，由DM Solutions�
 字符。用来组织、控制或表示数据的字母、数字以及计算机能识别的其它符号。例如纸带或穿孔卡上的输入符号、各种输出设备的控制和输出符号、终端设备上的键盘字符以及存储在存储区中供处理机存取和识别的符号。
 
 ### Client/Server
-(blank)
+客户机/服务器。由一个中心服务器接受多个用户进程请求的软件体系结构，简称 C/S 结构。
 
 ### Cocoon ArcIMS
 使用Apache Cocoon在ArcIMS上执行wrapper。
@@ -617,7 +617,7 @@ Chameloen技术是网页地图领域一项革命性的进步，由DM Solutions�
 命令行界面。
 
 ### Commit
-(blank)
+提交。对数据库事务的修改生效并永久保存的过程。
 
 ### Community Mapbuilder
 使命是使社区合作使用基于标准的，开放源码的工具建立并分享地理数据。为基于浏览器的地图饰件开发开源的mapbuilder库。
@@ -626,22 +626,22 @@ Chameloen技术是网页地图领域一项革命性的进步，由DM Solutions�
 建立开源视图社区，提供网站来结合和更好地执行社区贡献的成果。参见[this Computer Vision List](#bookmark-id-uormpsalcvvu)。
 
 ### Concurrency management
-(blank)
+并发管理。数据库中支持多用户并发访问时控制数据一致性的管理过程，典型技术是只允许一个用户写而其他用户只读，其他用户要写时只能等到第一个用户完成其事务处理之后。
 
 ### Condition operator
-(blank)
+条件运算符。在数据库查询中由用户指定如何进行值比较的符号或关键字，如 SQL 中的 =（相等）、BETWEEN、<（小于）、LIKE、>（大于）、CONTAINING。
 
 ### Conflation
-(blank)
+要素合并。一组用来将图幅中的弧段与其他弧段对准，进而把属性传递给它们的函数和过程，对准在属性传递之前进行。
 
 ### Connectivity
-(blank)
+连通性。记录起始终止结点的连接段的拓扑标识，有共同结点的弧段是相连的。
 
 ### Contiguity
-(blank)
+邻接性。通过记录相邻多边形各条边的左右多边形来标识相邻多边形的拓扑标识。
 
 ### Continuous data
-(blank)
+连续数据。表面上每一点都有一个特定或衍生值的数据，通常用三角网或格网表示，如表面高程。
 
 ### Contour
 轮廓。在数字图像处理中，图像中灰度等级变化较大的一些区域之间的分界线。
@@ -962,25 +962,25 @@ Chameloen技术是网页地图领域一项革命性的进步，由DM Solutions�
 数据库模式。在数据库中，模拟了一些现实世界的实体的一组相关表格。
 
 ### DataPump
-(blank)
+数据泵。SuperMap 2000 中负责管理数据输入输出的对象，通过其提供的接口可以把其他格式的数据集转为 SuperMap 格式，也可以把 SuperMap 格式的数据转出为其他数据格式。
 
 ### Dataset
 数据集。是一组数据对象的集合，在SuperMap Deskpro中有十五种类型的数据集，如：点数据集，线数据集，多边形数据集、TIN数据集、GRID数据集、复合数据集、NetWork数据集、文本数据集等。
 
 ### DatasetRaster
-(blank)
+栅格数据集。存储一个栅格图层数据的数据集。
 
 ### Datasets
-(blank)
+数据集集合。SuperMap 2000 的每个数据源中都有一个数据集集合对象，其中可以存放该数据源支持的所有类型、任意数量的数据集。
 
 ### DatasetVector
-(blank)
+矢量数据集。存储一个矢量图层数据的数据集。
 
 ### Datasource
 数据源。由各种类型的数据集（如点、线、面类型数据、TIN、Grid、NetWork）组成的复合数据集。一个数据源可包含一个或多个各种类型的数据集；也可以同时存储矢量数据集和栅格数据集。
 
 ### Datasources
-(blank)
+数据源集合。SuperMap 2000 的 SuperWorkspace 控件中的对象，系统中打开的所有数据源都存放在其中，每个数据源都有自己的索引号和别名。
 
 ### datum
 大地基准面。用来精确定义地球三维形状的一组参数和控制点。大地基准面是平面坐标系统的基础。 例如：I1983（NAd83）北美大地基准面是美国乃至整个北美洲的地图投影和坐标的基准面。 在测量中，大地基准面是计算或比较测量结果相关性的参照系统。共有两种类型的大地基准面：垂直和水平基准面。垂直基准面是参照高度的水平面。在美国，被广泛接受的平面操作的垂直基准面是1929国家测量的垂直基准面。水平基准面是用来指示位置的，1927北美基准面是由初始点（Meade’s Ranch in Kansas）的纬度和经度来定义的，此点和具体的第二点之间的方向线和二维定义了椭球体。新的1983年北美大地基准面是基于新定义的椭球体（GRS80），它是没有定位初始点的地球中心的大地基准面。
@@ -997,7 +997,7 @@ DB2关系型数据库是基于SQL的关系型数据库产品。它能满足各�
 分布式计算环境(Distributed Computing Environment)。分布式计算环境（DCE）是一个用于分布式异种机环境中多层计算的开放工业标准。它具有一个开放的开发环境从而具备对操作系统和具体网络的独立性。它也是一套支持分布式应用程序使用、开发和维护的综合服务。DCE使用户通过企业网使用这些服务，并使用户可以利用网上的所有计算机资源。一个企业范围内的分布式计算环境通常包含多供应商的计算机、操作系统和应用程序，所有这些都连接到一个通用网络平台上。地理信息系统中的分布式计算环境能实现信息共享和地理数据互操作，以满足不同产业部门的需求。
 
 ### DCM
-(blank)
+世界数字图。世界第一份 1:1 000 000 的数字基础图，包含由美国国防地图局将操作导航图数字化后得到的拓扑矢量数据。
 
 ### DCMMS
 网基上下水网络维护管理系统。允许存储客户投诉和问题工作顺序表。更多用地图和地标而不是街道名称来导航。使用[PostGIS](#bookmark-id-d6b4cc5076c4)。
@@ -1032,7 +1032,7 @@ DB2关系型数据库是基于SQL的关系型数据库产品。它能满足各�
 缺省值。计算机常用术语之一，是在没有用户输入的情况下系统的默认值。
 
 ### Defined ranges
-(blank)
+分段图。把一个范围的数值由用户自定义分段数、每一段用一种颜色表示的专题图。
 
 ### Delaunay Triangulation
 德洛内三角。是GIS中建立[TIN](#bookmark-id-3dkny2lfup9e)的基础，点集中某个点的德洛内三角是这样定义的： 点集中没有其他的点落在该点的德洛内三角的内接圆中。
@@ -1066,7 +1066,7 @@ Demeter是一个跨平台C++库，用OpenGL渲染3D地形。Demeter组件为快�
 人口统计学。是人口学的一个分支学科，是帮助我们深入了解经济、企业、社会的关键，它可以协助我们预测人口的分布及发展变化状况，以及人口与政治、社会和经济的关系。
 
 ### Demoralization
-(blank)
+重新构造标准数据模型以适应操作约束或系统局限性的过程，相当于数据模型的反规范化。
 
 ### DEMViewer
 一个Java编写的[DEM](#bookmark-kix-z9l52m9o2tve)看图器。利用它你可以可视化[ArcInfo](#bookmark-kix-oi7q1mqb85n)生成的数字高程模型（如[ASCII](#bookmark-id-35b8e42cf4a6)文件）并接合数据（照旧使用ArcGrid [ASCII](#bookmark-id-35b8e42cf4a6)输出格式和/或JPG/PNG/GIF图像格式）。
@@ -1078,7 +1078,7 @@ Demeter是一个跨平台C++库，用OpenGL渲染3D地形。Demeter组件为快�
 加密。沿指定距离向一个弧段添加拐点（vertex） 的过程，但并不改变弧段的形状。
 
 ### Density
-(blank)
+密度。单位面积或单位体积内某种现象的数量，如每平方千米的人口数或单位面积内的路网长度。
 
 ### density slicing
 密度分割。是一种图像假彩色增强技术，主要用于对单波段图像进行处理。它根据图像灰度值将其色调变化分成若干等级，每一级用一种颜色表示，从而显示出彩色的等密度图像。该技术是对图像上表面貌似同质的区域进行异质化增强的有效方式。此技术通常用于提取绿色植被指数。
@@ -1174,10 +1174,10 @@ MicroStation的DGN（ISFF）阅读器。
 数字图像。将图像分成很多小方格，每格中的颜色深浅程度用数字表示，称为数字图像。
 
 ### Digitalize
-(blank)
+数字化。用数字形式的 x、y 坐标对地理特征进行编码；也指用数字化仪采集地理特征坐标并以 x、y 坐标形式存入计算机文件的过程。
 
 ### Digitalizer
-(blank)
+数字化仪。由数字化板和光标组成、用于采集地理特征坐标并转换为数字形式的仪器。
 
 <a id="bookmark-id-l7y7zaoh3b5n"></a>
 
@@ -1324,16 +1324,16 @@ SQL语句嵌入到主语言程序中去。
 
 ## [F]
 ### FDDI
-(blank)
+光纤分布式数据接口(Fiber Distributed Data Interface)。采用令牌环结构的介质访问控制协议，以 100 Mbps 的带宽在光纤介质网络上运行。
 
 ### Feature class
-(blank)
+要素类。描述地学特征类别及其所支持图幅数据种类的格式；图幅要素类代表点、弧、结点、路径系统、路径、区域、多边形和地区等地学特征，一个或多个图幅要素类用来形成地学特征模型。
 
 ### FeatureX
 FeatureX项目的目标是建设一个自主、互动的特征提取封装，最终将被集成到[OSSIM](#bookmark-id-6f0c3a16496e)项目。
 
 ### FGCC
-(blank)
+联邦大地测量控制委员会(Federal Geodetic Control Committee)。管理测量标准的美国联邦委员会，全国范围的坐标控制以全国大地测量局公布的控制点为基础。
 
 <a id="bookmark-id-1mppdypqhow2"></a>
 
@@ -1345,7 +1345,7 @@ FeatureX项目的目标是建设一个自主、互动的特征提取封装，最
 2. 域。一个记录的某一特定区间。例如穿孔卡片的某几行用来记录用户的某些特定信息。
 
 ### Field data control
-(blank)
+野外数据采集器。对测量仪器的观测信息进行收集和存储的电子仪器，一种用全球定位系统记录 x、y、z 坐标，另一种记录距离和方向。
 
 ### File
 文件。  
@@ -1530,7 +1530,7 @@ $$
 地理关系模型。将地理特征作为互相联系的空间信息和描述性数据的集合，采用文件形式管理空间数据，[RDBMS](#bookmark-id-d5dw0kpvrutd)管理属性数据，二者通过特征标识联系起来的[GIS](#bookmark-kix-mqaq4kwf7jvw)模型。地理关系模型是在[Arc/Info](#bookmark-kix-oi7q1mqb85n)等商用GIS平台中应用的最基本的设计模型，又称为混合（hybrid）模型。
 
 ### Geo-spatial data
-(blank)
+地理空间数据。关于地理位置和地理实体的描述，由空间数据与属性数据合成。
 
 ### geo-spatial information science
 地球空间信息科学。地球空间信息科学是在信息科学和空间信息技术发展的支持下，以地球表层系统为研究对象，以地球系统科学、信息论、控制论、系统论和人工智能的基本理论为指导，运用多种空间信息技术和数字信息技术，来获取、存储、处理、分析、显示、表达和传输具有空间分布特征、时空尺度概念和空间定位含义的地球空间信息，以研究和揭示地球表层系统各组成部分之间的相互作用、时空特征和变化规律，为全球变化和区域可持续发展研究服务。 从信息技术的角度看，地球空间信息科学是多种空间信息技术，包括全球定位系统（[GPS](#bookmark-id-5r4p8547148j)）、遥感（RS）、地理信息系统（[GIS](#bookmark-kix-mqaq4kwf7jvw)）、电子制图、虚拟现实技术，和一系列数字信息技术，如图像处理、计算机扫描、计算机绘图以及因特网等的综合与集成。相关术语：[GISci](#bookmark-id-3bd9csmcv61)、[GIS](#bookmark-kix-mqaq4kwf7jvw)。
@@ -1757,7 +1757,7 @@ Geocom的收集翻译工具的页面。
 地理处理和网络分析系统。结合地理标志符或地理编码，主要用作地理分析的计算机系统。最普通的应用是利用[DIME](#bookmark-id-l7y7zaoh3b5n)文件进行规划， 人口普查或统计区域标志符（包含地址的数据记录）。
 
 ### Georeference
-(blank)
+地理参考。建立平面地图的页面坐标与已知实际坐标之间关系的过程。
 
 ### georeference system
 地理参考。建立平面地图的页面坐标与已知的实际坐标的关系。
@@ -1835,7 +1835,7 @@ GNU图像处理程序(the Gnu Image Manipulation Program)。这是一个免费�
 地理信息系统是为特定的应用目标而建立的空间信息系统，是在计算机软件、硬件及网络支持下，对有关空间数据进行预处理、输入、存储、查询检索、处理、分析、显示、更新和提供应用的技术系统。
 
 ### GIS CPU
-(blank)
+GIS 核心功能集成。把 GIS 的核心功能集成在一起，用户可以根据自己的要求提取、组合这些功能，SuperMap 即是一个 GIS 核心功能集成体。
 
 ### GIS Knoppix
 一份预装[GIS](#bookmark-kix-mqaq4kwf7jvw)软件的自启动Linux CD，基于Knoppix。
@@ -1883,8 +1883,8 @@ GNU图像处理程序(the Gnu Image Manipulation Program)。这是一个免费�
 <a id="bookmark-kix-nqidjgmoler1"></a>
 
 ### GMT
-1. [Greenwich Mean Time](#bookmark-id-o7qishncp8cw)。
-2. [Generic Mapping Tools](#bookmark-id-6f4vpw9jegea)。
+1. 格林尼治平时。见[Greenwich Mean Time](#bookmark-id-o7qishncp8cw)。
+2. 通用制图工具。见[Generic Mapping Tools](#bookmark-id-6f4vpw9jegea)。
 
 ### Gnuplot
 一个命令驱动交互式函数绘图程序。它可用于绘制函数和数据点以成不同格式的二维和三维图，其图形数据代表性亦可满足当今科学的许多需要。gnuplot是有版权的，但自由分发，无须付费。
@@ -2154,25 +2154,25 @@ UNIX平台的移动地图软件。Hugo可以以[XPM](#bookmark-id-6epi7pu2h24j)�
 
 ## [I]
 ### IAC
-(blank)
+应用程序间通信。反映一个计算机程序与另一程序相互通信的能力；使用这类技术，两个或多个程序能同时运行、共享数据并交互操作。
 
 ### identity
-(blank)
+同一性叠置。输入图幅与另一多边形图幅之间的拓扑叠置，输入图幅中每一实体都与标识体求交，产生同一实体类中的新实体，同时具有两种图幅的属性。
 
 ### identity link
-(blank)
+一致性连接。使起点位置与终点位置相等的图幅连接，常用于控制橡皮页变换的覆盖与调整操作，在调整过程中起固定作用，保持点位不变。
 
 ### IEEE
-(blank)
+电气与电子工程师协会(Institute of Electrical and Electronics Engineers)。美国的专业学会组织，其 1003.1—1990 标准为操作系统定义了可移植的程序接口。
 
 ### IGDS
-(blank)
+交互式图形设计软件(Interactive Graphics Design Software)。一种交互式图形设计与制图的数据格式及其软件。
 
 ### iGeoPortal
 这是首次发布的deegree iGeoPortal。[Deegree](#bookmark-kix-i6ej4w3jqr0h)新的客户/门户组件是一个模块化客户端，其配置给予OGC网站地图上下文格式/文书。不同的模块能够提供网页地图客户端功能以及地名词典客户端、目录客户端或WFS客户端的功能。
 
 ### IGES
-(blank)
+初始图形交换规范(Initial Graphics Exchange Specification)。一种通用的数据交换格式，用于 CAD 数据的传输。
 
 ### iGMT
 iGMT以Tcl/Tk语言写成，为[GMT](#bookmark-kix-nqidjgmoler1)提供一个图形用户界面。
@@ -2200,13 +2200,13 @@ iGMT以Tcl/Tk语言写成，为[GMT](#bookmark-kix-nqidjgmoler1)提供一个图�
 自称全宇宙最快、最准确的IP地理位置系统。专家建立。免费分发。
 
 ### INFORMIX
-(blank)
+Informix 数据库。一种关系数据库管理系统。
 
 ### intendance
-(blank)
+阻抗。从源点到终点遍历一条线路或环所需的阻抗值或消耗量，可以作为旅行距离、时间及速度等的量度，阻抗值越高表示运动的阻力越大。
 
 ### inter-application communication
-(blank)
+应用程序间通信。使远端或近端计算机上的软件相互通信的一种技术。
 
 ### interaction
 交互作用。人-机通信的过程。即系统接收来自终端的输入，进行处理，并把数据（若有的话）返回到终端的过程。
@@ -2218,7 +2218,7 @@ Intergraph的WMS查看器，便利在[WMS](#bookmark-id-saiou28dryd2)源中储�
 一个互联网地图应用，允许用户通过分布式网页地图服务器在浏览器中共同交互地图。
 
 ### internet
-(blank)
+互联网。采用统一协议在全球范围内实现计算机互联的网络，源于美国国防部高级研究计划局的研究项目，此后私人和公共网络相继加入。
 
 ### interpolation
 插值，插值法，内插法，内推法。用区间内某些点上的函数值推出区间内另一些点上函数值的方法。
@@ -2448,34 +2448,34 @@ LX查看器，是一个允许你打开、查看、打印DWG或[DXF](#bookmark-id
 开源MapGuide，是一个网基平台，支持用户快速开发和部署网页地图应用与地理空间网络服务。
 
 ### map library
-(blank)
+地图库。对空间数据进行的组织和统一集成，将地理空间数据组织成一系列数据层，并按位置索引以实现优化的空间查询，通过层和片来组织图幅。
 
 ### map limits
-(blank)
+地图范围。表示地理实体的图页上的矩形区域，所有地图数据都在地图边线内表示，不能表示在图边线之外，地图标题和图例可以位于图边线以外。
 
 ### map projection
-(blank)
+地图投影。在球面与平面之间建立点与点之间函数关系的数学方法，将地表物体的位置变换成二维平面上的位置。
 
 ### Map query
-(blank)
+地图查询。通过提出关于地理数据的空间问题或逻辑问题来从 GIS 中选择信息的过程，空间查询基于位置和空间关系，逻辑查询则选择属性符合特定逻辑标示的地物。
 
 ### Map scale
-(blank)
+地图比例尺。在地图上表示地表物体所需的缩小程度，即地图上的度量与地面上相同尺寸之比，常表示为距离比的形式，如 1:24 000。
 
 ### map section
-(blank)
+图段。地图库中的数据存储单位，一个图段是指地图库中的一层数据。
 
 ### map units
-(blank)
+地图单位。地理数据集存储的坐标单位，可以是英寸、厘米、英尺、米。
 
 ### map-topage transformation
-(blank)
+地图到页面变换。对图页进行定位和比例缩放的过程，控制地图坐标转换成显示器或绘图仪页面上的图形。
 
 ### Mapbender
 Mapbender客户端套件软件包提供用户界面以显示、导航和查询[OGC](#bookmark-id-yy0cmup49k22) [WMS](#bookmark-id-saiou28dryd2)适配地图服务。Mapbender客户端套件还含有用户和组管理端口，并且提供使用网页地图服务存取地图的功能。
 
 ### MapInfo
-(blank)
+地图信息系统。MapInfo Professional 是 MapInfo 公司开发的桌面地图信息系统，可在客户机/服务器环境下实现电子地图的显示、管理、建立和修改，以及地图对象与关系数据库记录的双向查询和专题制图。
 
 ### MapIt\!
 一个网络应用，让你通过你的浏览器巡航柵格地图，缩放、选择图上经鉴定的对象和对象类。
@@ -2507,7 +2507,7 @@ Mapbender客户端套件软件包提供用户界面以显示、导航和查询[O
 表示点位（如机场）的记号。
 
 ### mass point
-(blank)
+离散采样点。不规则分布的采样点，由 X、Y、Z 值表示，是建立三角网的基本单位，每个点的位置都经仔细选择以表达地表形态的重要特征。
 
 ### Maya 2 GoogleEarth
 一个开源、跨平台的工具，在Eyebeam开发，从Maya输出三维模型到Google Earth。一旦安装，它允许你现场输出3D模型为一个单一的Google Earth地标（KML）文件。
@@ -2516,10 +2516,10 @@ Mapbender客户端套件软件包提供用户界面以显示、导航和查询[O
 一个开源的软件包，处理和显示测深和反散射映像数据来源于多波段、干涉、侧声纳。
 
 ### MDI
-(blank)
+多文档界面(Multiple Document Interface)。由微软开发的多文档界面，由菜单、按钮、工具和窗口组成。
 
 ### Meridian
-(blank)
+子午线。从北极到南极的一条连线，线上所有点的经度相等，中央子午线穿过英国格林尼治。
 
 <a id="bookmark-id-59wkafjkxxc9"></a>
 
@@ -2533,7 +2533,7 @@ Mapbender客户端套件软件包提供用户界面以显示、导航和查询[O
 一个[GIS](#bookmark-kix-mqaq4kwf7jvw)应用，一个查询和分析空间数据的图形界面。mezoGIS并不直接存储和计算数据，而是调用[PostGIS](#bookmark-id-d6b4cc5076c4)数据库。mezoGIS的目标是通过空中SQL查询和大型外部控件脚本为[PostGIS](#bookmark-id-d6b4cc5076c4)提供一个地理空间分析工具。
 
 ### Microstation
-(blank)
+MicroStation 软件。美国 Intergraph 公司开发的地理信息系统与计算机辅助设计软件。
 
 ### minimum bounding rectangle
 最小限定矩形。在(x,y)坐标系中，由两组数据——xmin、ymin及xmax、ymax——来定位的矩形，它为[coverage](#bookmark-id-lmhncfnw0awq)定义了一个地理特征或地理数据集。
@@ -2581,7 +2581,7 @@ MP2KML将.mp文件(Garmin IMG地图文件的开放替代格式)转换为.kml文�
 多光谱扫描仪(MultiSpectral Scanner)。在某些卫星上用于地表摄影的仪器，一个影像将包含三个或多个电磁波段的扫描仪所记录的数据。
 
 ### mush point
-(blank)
+格网点。格网中的一个取样点，相对于一个公共原点，各格网点在 x、y 方向的间隔固定，并包含该位置的地面高程 Z；地形表面以外的格网点代表表面上的洞，记为空值。
 
 ### MySQL Spatial
 MySQL遵从[OGC](#bookmark-id-yy0cmup49k22)格式实现的空间扩展。
@@ -2604,7 +2604,7 @@ NCAR图形。是一个基于Fortran和C的科学可视化软件包。
 国家超级计算应用中心(National Center for Supercomputing Applications)。位于伊利诺伊大学。
 
 ### neatline
-(blank)
+内图廓线。通常沿地图边沿绘制的边界线。
 
 ### NET WORK
 是ARC/INFO的软件产品，它通过线性网进行地址匹配，地理编码，定位，选择路线以及路径查找。
@@ -2679,7 +2679,7 @@ Nunaliit框架旨在使网际地图制造——讲述故事和探索空间、时
 
 ## [O]
 ### ODBC
-(blank)
+开放数据库互连(Open Database Connectivity)。用于与微软开发的数据库管理系统通信的标准应用程序接口。
 
 <a id="bookmark-id-yy0cmup49k22"></a>
 
@@ -2705,16 +2705,16 @@ OGR简单特征库是一个C++开源库（及命令行工具），支持读（�
 <a id="bookmark-id-t0c832m7ej8c"></a>
 
 ### OLE
-(blank)
+对象链接与嵌入(Object Linking and Embedding)。微软开发的对象链接与嵌入机制，允许对象从一个应用程序嵌入另一个应用程序。
 
 ### OMC
-(blank)
+对象管理集团。与其他厂商协作提高复杂计算机系统面向对象互操作性的产业集团，其最流行的规范是公共对象请求代理体系结构。
 
 ### OneMap
 一个促进融合标准网络技术和地理内容的长期项目，时常被称为GeoWeb。进行尖端研发，并以网络服务部署结果。
 
 ### Online access
-(blank)
+联机访问。不需移动文件而直接访问数据的方式。
 
 ### Open 3D GIS
 开发三维地理信息系统是一个开源项目，主要目标是提供简单的方法来从网络地理数据库显示三维物体。
@@ -2723,7 +2723,7 @@ OGR简单特征库是一个C++开源库（及命令行工具），支持读（�
 一个强大的三维建模内核。它包括了可重用的开源C++对象库。Open CASCADE被用于创建任何形式的指定范围三维图形应用，包括计算机辅助设计、计算机辅助工程、计算机辅助制造、建筑工程建造、地理信息系统、逆向工程、计量、光学仿真、拓扑等。
 
 ### OPEN LOOK
-(blank)
+OPEN LOOK 界面。由 AT&T 和 Sun 共同开发的、针对 X 窗口系统的图形用户接口。
 
 ### OpenDMTP
 开放设备监视和跟踪协议(the Open Device Monitoring and Tracking Protocol)。是一种协议和框架，允许服务器和设备（客户端）间通过互联网和类似网络进行双向数据传输。 OpenDMTP特别适合基于位置的信息，如GPS、温度和其他数据的远距离监视设备。OpenDMTP不大，特别适于微设备，如PDA、移动电话、定制OEM设备。
@@ -2749,7 +2749,7 @@ OpenLayers简化了在任意网页中放入动态地图。它可以从任意源�
 见[OS](#bookmark-id-xm9jytucsqut)。
 
 ### optical disk
-(blank)
+光盘。使用光盘介质存储信息的数据存储技术，运行速度较慢，但存储容量大、存储单元比磁盘小。
 
 <a id="bookmark-id-hsaiesxmglck"></a>
 
@@ -2846,7 +2846,7 @@ Perl数据语言(Perl Data Language)，简称PDL。为标准的Perl提供紧密�
 <a id="bookmark-id-2yxixxgedwwn"></a>
 
 ### photo identification
-(blank)
+像片判读。根据航空或航天像片上的影像特征识别地物、判定其性质与数量的过程。
 
 <a id="bookmark-id-uealax4s0qfl"></a>
 
@@ -2867,7 +2867,7 @@ Perl数据语言(Perl Data Language)，简称PDL。为标准的Perl提供紧密�
 一个基于MapServer的Plone图形应用。它允许在Plone站点内创建交互地图。网络访问者可以巡航地图而共同浏览或编辑地理位置数据。 PloneMap在Plone内容管理系统上增加了地理代表。
 
 ### POPulation MAPper
-简称popmap，是一个创造人口图的实用工具。Popmap可以从一个配置文件读取不同站点和每个站点的特定种类的人口权重。然后popmap可以为站点集从mapblast检索最佳图，根据人口密度给定的站点坐标画点。
+人口图绘制工具，简称popmap。可以从一个配置文件读取不同站点和每个站点的特定种类的人口权重，再为站点集从mapblast检索最佳图，并根据人口密度给定的站点坐标画点。
 
 ### Portfolio Explorer Open Source
 探索者是由SRC——一个地理事物智能软件的开发者建立的一个数据和国家独立的地理编码。探索者分配经纬度坐标到每个美国的街道和路口。开发者可以载入数字地址编码向导，以及在LGPL协议下使用、开发探索者软件库。
@@ -2924,7 +2924,7 @@ Linux最好用的CAD。
 这个封装包括了两个部分，MixKit库和SlimKit表面模型工具集。
 
 ### Quantum GIS
-简称QGIS，是一个Linux、Unix、Mac OSX和Windows下的[GIS](#bookmark-kix-mqaq4kwf7jvw)。QGIS支持矢量、栅格和数据库格式。
+量子地理信息系统，简称QGIS。可运行于Linux、Unix、Mac OSX和Windows，是一款[GIS](#bookmark-kix-mqaq4kwf7jvw)软件，支持矢量、栅格和数据库格式。
 
 ### QuickWMS
 JavaScript类，用于创建网页地图客户端和[WMS](#bookmark-id-saiou28dryd2)端口，遵守OpenGIS网页地图规范（0.7至1.1版本）。
@@ -3098,7 +3098,7 @@ CSIRO SVG工具包是一个对[SVG](#bookmark-id-xw2prpaiu4kj)做不同事情的
 <a id="bookmark-id-4w8ll5yl8jpp"></a>
 
 ### TAT
-(blank)
+文本属性表。ARC/INFO 图幅中存放注记（文本）要素属性的属性表，与弧属性表、多边形属性表等并列。
 
 ### Terraform
 一个开源的互动高程模型生产分析程序，可以生产随机数据和转换。
@@ -3200,7 +3200,7 @@ Eyebeam R\&D创建的一个新的库，允许设计者、开发者和绘图爱�
 一个查看器，用于nurbs功能，多边形几何，一定的三维域功能表面（通过匹配管支持）。
 
 ### Virtual Terrain Project
-简称VTP，目标是轻松构建互动真实世界的每一部分，三维数字化形式。这一目标将需要计算机辅助设计、地理信息系统、视觉模拟、测量和遥感领域的协同一致。 VTP在现场施工、特征提取和渲染算法等方面收集信息和追踪进展。
+虚拟地形工程，简称VTP。目标是轻松构建互动真实世界的每一部分，以三维数字化形式表达。这一目标将需要计算机辅助设计、地理信息系统、视觉模拟、测量和遥感领域的协同一致。 VTP在现场施工、特征提取和渲染算法等方面收集信息和追踪进展。
 
 ### Vis5d
 一个测定体积的科学数据三维可视化程序，增添了特性如OpenGL平滑接口渲染、Tcl脚本、地理数据地图投影和动画。
