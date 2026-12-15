@@ -41,6 +41,15 @@ class EditorialRuleTests(unittest.TestCase):
         errors = full_editorial_errors("## [A]\n\n### Alpha\nA Greek letter.\n")
         self.assertTrue(any("must have a Chinese definition" in error for error in errors))
 
+    def test_display_math_is_not_checked_as_a_separate_chinese_sense(self):
+        errors = full_editorial_errors(
+            "## [A]\n\n### Alpha\n阿尔法。公式如下：\n\n"
+            "$$\nx=1\n$$\n"
+        )
+        self.assertFalse(
+            any("must have a Chinese definition for every sense" in error for error in errors)
+        )
+
     def test_requires_definition_immediately_below_and_top_aligned(self):
         separated = full_editorial_errors("## [A]\n\n### Alpha\n\n阿尔法。\n")
         self.assertTrue(any("must follow the H3 immediately" in error for error in separated))
