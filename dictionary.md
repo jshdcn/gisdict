@@ -1938,7 +1938,7 @@ $$
 +\frac{\partial u}{\partial z}\mathbf{e}_3,
 $$
 
-记作 $\operatorname{grad} u$。
+记作 $\mathrm{grad}\,u$。
 
 ### GrADS
 格网分析和显示系统(the Grid Analysis and Display System)。是一个交互式桌面工具，用于简单获取、处理、可视化地球科学数据。Grads被广泛应用于多种常用操作系统，并在互联网上自由发布。
