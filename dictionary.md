@@ -1043,7 +1043,7 @@ DB2关系型数据库是基于SQL的关系型数据库产品。它能满足各�
 <a id="bookmark-kix-z9l52m9o2tve"></a>
 
 ### DEM
-1. 数字高程模型(Digital Elevation Model)。
+数字高程模型(Digital Elevation Model)。
 
 ### DEM Tools
 这个包有助于预览[DEM](#bookmark-kix-z9l52m9o2tve)数据集和在这个星球的不同位置漫步虚拟时空。
@@ -1883,8 +1883,8 @@ GIS 核心功能集成。把 GIS 的核心功能集成在一起，用户可以�
 <a id="bookmark-kix-nqidjgmoler1"></a>
 
 ### GMT
-1. 格林尼治平时。见[Greenwich Mean Time](#bookmark-id-o7qishncp8cw)。
-2. 通用制图工具。见[Generic Mapping Tools](#bookmark-id-6f4vpw9jegea)。
+1. 见[Greenwich Mean Time](#bookmark-id-o7qishncp8cw)。
+2. 见[Generic Mapping Tools](#bookmark-id-6f4vpw9jegea)。
 
 ### Gnuplot
 一个命令驱动交互式函数绘图程序。它可用于绘制函数和数据点以成不同格式的二维和三维图，其图形数据代表性亦可满足当今科学的许多需要。gnuplot是有版权的，但自由分发，无须付费。
