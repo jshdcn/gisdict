@@ -11,7 +11,7 @@
 
 ## [2]
 ### 2-cell
-二单元。二单元被一单元所边界，如多边形（polygon）或区域（region）。
+二单元。二单元被一单元所边界，如多边形（[polygon](#polygon)）或区域（region）。
 
 ### 2D
 二维(2 Dimension)。具有平面特征的现象、实体或变量。
@@ -1706,6 +1706,9 @@ Geocom的收集翻译工具的页面。
 ### GeoJasPer
 一个自由、开源和地理支持的命令行JPEG2000转换器，亦即，在两种地理信息格式GeoTiff和GeoJp2之间进行图像转换。
 
+### GeoJSON
+一种使用JSON编码地理数据结构的开放标准格式。GeoJSON支持的几何类型包括点（[Point](#point)）、线串（[LineString](#linestring)）、多边形（[Polygon](#polygon)）、多点（[MultiPoint](#multipoint)）、多线串（[MultiLineString](#multilinestring)）、多多边形（[MultiPolygon](#multipolygon)）和几何集合（[GeometryCollection](#geometry-collection)）。默认使用WGS 84坐标参考系。
+
 ### GeoKettle
 一个“空间可用”版本的Pentaho数据集成（Kettle）。Pentaho数据集成（Kettle）是一个功能强大的、元数据驱动的ETL（抽取、转换和加载）工具，致力于不同数据来源间的聚合。
 
@@ -1741,6 +1744,9 @@ Geocom的收集翻译工具的页面。
 ### geometry
 几何学。研究的是点、线、面的大小、属性及度量。在[Arc/Info](#bookmark-kix-oi7q1mqb85n)中，geometry用来描述地理特征的空间结构。
 
+### Geometry Collection
+几何集合。一种可以包含异构几何对象集合（点、线和多边形）的几何类型。几何集合允许将不同几何类型分组为单个几何对象，但它们不如多部分类型几何常用。
+
 ### geomorphological encoding
 地貌编码。将地理信息系统中的地貌数据转换成适合计算机处理的数字或字符，并可以还原成原来的形式，这个转换过程就是地貌编码。地貌数据主要指各种地形图和高程数据。
 
@@ -1752,6 +1758,9 @@ Geocom的收集翻译工具的页面。
 
 ### GeoNetwork OpenSource
 一个空间数据元数据的门户网站，实现国际地理元数据标准（ISO19115）和（将要实现）OpenGIS网络目录服务分布式数据库搜索标准。使用应用程序，你可以快速建立元数据门户，允许在线维护元数据和数据，供局域网内部使用或互联网发表。
+
+### GeoPackage
+一种基于SQLite的开放、标准、跨平台容器，用于存储地理空间数据。GeoPackage可以同时包含矢量要素和栅格瓦片金字塔，以及元数据和扩展。它由[OGC](#ogc)设计，作为Shapefile的现代替代方案。
 
 ### geoprocessing and network analysis system
 地理处理和网络分析系统。结合地理标志符或地理编码，主要用作地理分析的计算机系统。最普通的应用是利用[DIME](#bookmark-id-l7y7zaoh3b5n)文件进行规划， 人口普查或统计区域标志符（包含地址的数据记录）。
@@ -2321,6 +2330,12 @@ Kalypso模拟平台。一款地理空间建模和仿真的开源应用。它优�
 ### KIDS
 关键指标数据系统(Key Indicator Data System)。为[WAICENT](#bookmark-id-kjipbx7gradd)所开发。KIDS是一个软件框架，提供实施专题系统的能力，包括收集、 参考、可视化、交流和传播统计、调查和指标数据。KIDS最初被开发用于收集、编绘和传播粮食不安全和脆弱性指标，对应[FIVIMS](#bookmark-id-niyabliurm17)。
 
+### KML
+一种基于XML的格式，用于表达地理注记和可视化，最初为Google Earth开发。KML支持点、线、多边形、3D模型和基于时间的数据。[KMZ](#kmz)是KML的压缩（ZIP）版本。
+
+### KMZ
+[KML](#kml)文件的压缩(ZIP)版本，通常包含图像、图标和叠加层等关联资源。KMZ文件比KML文件更小且更易于分发，常与Google Earth一起使用。
+
 ### Kosmo
 Kosmo用Java程序语言执行，在[JUMP](#bookmark-id-29ae72984d45)下开发，有一个长的序列关于知识和免费代码库，如[Geotools](#bookmark-kix-bqk1fsvuggqo)和[JTS](#bookmark-id-41317d276c20)，在自由软件项目中应用广泛。也有来自其它自由软件项目的要素。Kosmo用于Windows和Linux操作系统。
 
@@ -2400,6 +2415,9 @@ libtiff库，以及相关的工具程序，可在32位或64位机上读写TIFF�
 
 ### linear feature
 线性特征。表示为一条直线或一系列直线的地理特征。例如河流、道路，某一服务区内的道路以及电子网络和电讯网都是线性特征。
+
+### LineString
+线串。一种由两个或更多连接点的有序序列组成的几何类型，形成线性要素。线串表示道路、河流、小径、管道和其他线性要素。线串由其组成顶点定义。
 
 ### link
 一种图实体类，连接是两点间部位，它表示在Robber sheeting调整过程中的从结点位置到结点位置。
@@ -2512,7 +2530,7 @@ Mapbender客户端套件软件包提供用户界面以显示、导航和查询[O
 离散采样点。不规则分布的采样点，由 X、Y、Z 值表示，是建立三角网的基本单位，每个点的位置都经仔细选择以表达地表形态的重要特征。
 
 ### Maya 2 GoogleEarth
-一个开源、跨平台的工具，在Eyebeam开发，从Maya输出三维模型到Google Earth。一旦安装，它允许你现场输出3D模型为一个单一的Google Earth地标（KML）文件。
+一个开源、跨平台的工具，在Eyebeam开发，从Maya输出三维模型到Google Earth。一旦安装，它允许你现场输出3D模型为一个单一的Google Earth地标（[KML](#kml)）文件。
 
 ### MB-System
 一个开源的软件包，处理和显示测深和反散射映像数据来源于多波段、干涉、侧声纳。
@@ -2582,6 +2600,15 @@ MP2KML将.mp文件(Garmin IMG地图文件的开放替代格式)转换为.kml文�
 ### MSS
 多光谱扫描仪(MultiSpectral Scanner)。在某些卫星上用于地表摄影的仪器，一个影像将包含三个或多个电磁波段的扫描仪所记录的数据。
 
+### MultiLineString
+多线串。一种包含多个线串几何作为单个要素的几何类型。多线串表示由多个不连续线段组成的单个要素，如具有非连续路段的公路系统。
+
+### MultiPoint
+多点。一种包含多个点几何作为单个要素的几何类型。当单个要素有多个离散位置时使用多点，例如将群岛表示为一个要素，包含多个岛屿中心点。
+
+### MultiPolygon
+多多边形。一种包含多个多边形几何作为单个要素的几何类型。多多边形表示由多个独立区域组成的要素，如具有非连续领土的国家或具有多个盆地的湖泊。
+
 ### mush point
 格网点。格网中的一个取样点，相对于一个公共原点，各格网点在 x、y 方向的间隔固定，并包含该位置的地面高程 Z；地形表面以外的格网点代表表面上的洞，记为空值。
 
@@ -2604,6 +2631,9 @@ NCAR图形。是一个基于Fortran和C的科学可视化软件包。
 
 ### NCSA
 国家超级计算应用中心(National Center for Supercomputing Applications)。位于伊利诺伊大学。
+
+### NDVI
+归一化差异植被指数(Normalized Difference Vegetation Index)。根据近红外（NIR）和红光反射波段计算的光谱指数： $\frac{\mathrm{NIR}-\mathrm{Red}}{\mathrm{NIR}+\mathrm{Red}}$。NDVI值范围从-1到1，较高值表示更健康、更茂密的植被。它是遥感中最广泛使用的植被指数。
 
 ### neatline
 内图廓线。通常沿地图边沿绘制的边界线。
@@ -2868,6 +2898,12 @@ Perl数据语言(Perl Data Language)，简称PDL。为标准的Perl提供紧密�
 ### PloneMap
 一个基于MapServer的Plone图形应用。它允许在Plone站点内创建交互地图。网络访问者可以巡航地图而共同浏览或编辑地理位置数据。 PloneMap在Plone内容管理系统上增加了地理代表。
 
+### Point
+点。最简单的几何类型，表示由X和Y（以及可选的Z）坐标定义的空间中的单个位置。点用于表示城市、气象站、水井或任何基于位置的离散要素。
+
+### Polygon
+多边形。一种表示由一个外环和零个或多个内环（孔）定义的封闭区域的几何类型。多边形表示地块、湖泊、建筑物轮廓和行政边界等区域。每个环的首尾坐标必须相同。
+
 ### POPulation MAPper
 人口图绘制工具，简称popmap。可以从一个配置文件读取不同站点和每个站点的特定种类的人口权重，再为站点集从mapblast检索最佳图，并根据人口密度给定的站点坐标画点。
 
@@ -3109,7 +3145,7 @@ CSIRO SVG工具包是一个对[SVG](#bookmark-id-xw2prpaiu4kj)做不同事情的
 一个GIS类和函数库，使用对象联系型数据库进行GIS应用开发。TerraLib旨在为GIS开发者提供一个大的数据集架构和算法。
 
 ### TGR2KML
-这个程序转换TIGER多边形而为KML格式。支持的TIGER版本早打TIGER94晚至TIGER 2006第二版。
+这个程序转换TIGER多边形而为[KML](#kml)格式。支持的TIGER版本早打TIGER94晚至TIGER 2006第二版。
 
 ### TGR2MIF
 转换TIGER而至MapInfo MIF/MID格式文件。
