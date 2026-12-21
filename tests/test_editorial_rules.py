@@ -24,8 +24,8 @@ class EditorialRuleTests(unittest.TestCase):
         errors = full_editorial_errors(
             "## [A]\n\n### Alpha\n(blank)\n\n### Beta\nEnglish definition.\n"
         )
-        self.assertTrue(any("[通则第1条]" in error for error in errors))
-        self.assertTrue(any("[专则第1条]" in error for error in errors))
+        self.assertTrue(any("[通则1]" in error for error in errors))
+        self.assertTrue(any("[专则1]" in error for error in errors))
 
     def test_rejects_blank_definitions(self):
         errors = full_editorial_errors("## [A]\n\n### Alpha\n(blank)\n")
@@ -81,7 +81,7 @@ class EditorialRuleTests(unittest.TestCase):
             "## [G]\n\n### Geographical Information System\n"
             "地理信息系统，简称[GIS](#gis)。\n"
         )
-        self.assertFalse(any("[专则第2条]" in error for error in errors))
+        self.assertFalse(any("[专则2]" in error for error in errors))
 
     def test_requires_half_width_parentheses_for_abbreviation_expansion(self):
         mismatched = full_editorial_errors(
@@ -133,13 +133,13 @@ class EditorialRuleTests(unittest.TestCase):
         errors = full_editorial_errors(
             "## [A]\n\n### aerial photograph\n航空像片。简称航片。是航空摄影得到的像片。\n"
         )
-        self.assertFalse(any("[专则第2条]" in error for error in errors))
+        self.assertFalse(any("[专则2]" in error for error in errors))
 
     def test_rejects_explicit_english_abbreviation_without_translation_prefix(self):
         errors = full_editorial_errors(
             "## [Q]\n\n### Quantum GIS\n简称QGIS，是一个地理信息系统。\n"
         )
-        self.assertTrue(any("[专则第2条]" in error for error in errors))
+        self.assertTrue(any("[专则2]" in error for error in errors))
 
     def test_rejects_missing_or_non_entry_link_targets(self):
         missing = full_editorial_errors(

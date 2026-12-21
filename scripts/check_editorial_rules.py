@@ -25,7 +25,7 @@ ABBREVIATION_FORMAT_RE = re.compile(
 )
 ENGLISH_PARENTHETICAL_RE = re.compile(r"[（(]([^()（）]*[A-Za-z][^()（）]*)[）)]")
 
-# 通则第4条列举的跳转字样：“比较”、“参见”、“参看”、“见”、“又见”。
+# 通则4列举的跳转字样：“比较”、“参见”、“参看”、“见”、“又见”。
 REFERENCE_MARKERS = ("比较", "参见", "参看", "见", "又见")
 
 
@@ -99,7 +99,7 @@ def parse_document(text: str) -> tuple[list[Entry], list[tuple[int, str]], dict[
 def section_sort_key(section: str) -> tuple[int, int | str] | None:
     """合法节名 `[0]`-`[9]`、`[A]`-`[Z]` 的排序键；非法节名返回 None。
 
-    只定义合法性与先后次序，不要求各节齐全（通则第5条）。
+    只定义合法性与先后次序，不要求各节齐全（通则5）。
     """
     if len(section) != 1:
         return None
@@ -220,24 +220,24 @@ def full_editorial_issues(text: str) -> tuple[list[str], list[str]]:
     lines = text.splitlines()
     entries, sections, anchor_lines = parse_document(text)
 
-    # 通则第5条只要求成段词条以 `[X]` 标出；没有词条的字母不设小标题。
+    # 通则5只要求成段词条以 `[X]` 标出；没有词条的字母不设小标题。
     # 这里只校验节名合法性与先后次序，不要求各节齐全。
     previous_key: tuple[int, int | str] | None = None
     for line_number, section in sections:
         key = section_sort_key(section)
         if key is None:
             errors.append(
-                f"line {line_number}: [通则第5条] unknown section `[{section}]`; "
+                f"line {line_number}: [通则5] unknown section `[{section}]`; "
                 "sections must be `[0]` through `[9]` or `[A]` through `[Z]`"
             )
             continue
         if previous_key is not None and key == previous_key:
             errors.append(
-                f"line {line_number}: [通则第5条] duplicate section `[{section}]`"
+                f"line {line_number}: [通则5] duplicate section `[{section}]`"
             )
         elif previous_key is not None and key < previous_key:
             errors.append(
-                f"line {line_number}: [通则第5条] section `[{section}]` is out of order; "
+                f"line {line_number}: [通则5] section `[{section}]` is out of order; "
                 "sections must follow `[0]` through `[9]`, then `[A]` through `[Z]`"
             )
         previous_key = key
@@ -245,7 +245,7 @@ def full_editorial_issues(text: str) -> tuple[list[str], list[str]]:
     for line_number, line in enumerate(lines, start=1):
         if line.startswith("## ") and not H2_RE.fullmatch(line):
             errors.append(
-                f"line {line_number}: [通则第5条] section heading must use `## [A]` form"
+                f"line {line_number}: [通则5] section heading must use `## [A]` form"
             )
         if line.startswith("####"):
             errors.append(
@@ -268,14 +268,14 @@ def full_editorial_issues(text: str) -> tuple[list[str], list[str]]:
                 expected_section = ""
             if expected_section and expected_section != entry.section:
                 errors.append(
-                    f"line {entry.line}: [通则第5条] term `{entry.title}` starts "
+                    f"line {entry.line}: [通则5] term `{entry.title}` starts "
                     f"with `{expected_section}` but is filed under `[{entry.section}]`"
                 )
 
         normalized = entry.title.casefold()
         if normalized in title_lines:
             errors.append(
-                f"line {entry.line}: [通则第3条] duplicate term `{entry.title}` "
+                f"line {entry.line}: [通则3] duplicate term `{entry.title}` "
                 f"(case-insensitive; first at line {title_lines[normalized]})"
             )
         else:
@@ -285,7 +285,7 @@ def full_editorial_issues(text: str) -> tuple[list[str], list[str]]:
         for anchor in entry.anchors:
             if anchor in anchor_to_entry:
                 errors.append(
-                    f"line {anchor_lines[anchor]}: [通则第5条] duplicate anchor id `{anchor}`"
+                    f"line {anchor_lines[anchor]}: [通则5] duplicate anchor id `{anchor}`"
                 )
             anchor_to_entry[anchor] = entry
 
@@ -303,19 +303,19 @@ def full_editorial_issues(text: str) -> tuple[list[str], list[str]]:
         definition_lines = entry.definition_lines
         if not definition_lines:
             errors.append(
-                f"line {entry.line}: [通则第1条] `{entry.title}` has no Chinese definition"
+                f"line {entry.line}: [通则1] `{entry.title}` has no Chinese definition"
             )
             continue
 
         immediate = lines[entry.line] if entry.line < len(lines) else ""
         if not immediate.strip() or ANCHOR_RE.fullmatch(immediate):
             errors.append(
-                f"line {entry.line}: [通则第2条] definition for `{entry.title}` "
+                f"line {entry.line}: [通则2] definition for `{entry.title}` "
                 "must follow the H3 immediately"
             )
         elif immediate[:1].isspace():
             errors.append(
-                f"line {entry.line + 1}: [通则第2条] definition for `{entry.title}` "
+                f"line {entry.line + 1}: [通则2] definition for `{entry.title}` "
                 "must be top-aligned"
             )
 
@@ -327,7 +327,7 @@ def full_editorial_issues(text: str) -> tuple[list[str], list[str]]:
         if blank_definitions:
             for line_number in blank_definitions:
                 errors.append(
-                    f"line {line_number}: [通则第1条] `{entry.title}` has `(blank)` definition"
+                    f"line {line_number}: [通则1] `{entry.title}` has `(blank)` definition"
                 )
             continue
 
@@ -336,7 +336,7 @@ def full_editorial_issues(text: str) -> tuple[list[str], list[str]]:
         for line_number, definition in sense_lines:
             if not CHINESE_RE.search(definition):
                 errors.append(
-                    f"line {line_number}: [通则第1条] English term `{entry.title}` "
+                    f"line {line_number}: [通则1] English term `{entry.title}` "
                     "must have a Chinese definition for every sense"
                 )
 
@@ -348,7 +348,7 @@ def full_editorial_issues(text: str) -> tuple[list[str], list[str]]:
                 or not re.search(r"[。！？]", first_definition)
             ):
                 errors.append(
-                    f"line {entry.line}: [专则第1条] `{entry.title}` must give its Chinese "
+                    f"line {entry.line}: [专则1] `{entry.title}` must give its Chinese "
                     "translation as a complete first sentence"
                 )
 
@@ -362,7 +362,7 @@ def full_editorial_issues(text: str) -> tuple[list[str], list[str]]:
                     parenthetical = match.group(0)
                     if parenthetical[0] != "(" or parenthetical[-1] != ")":
                         errors.append(
-                            f"line {entry.line}: [专则第2条] English full name for "
+                            f"line {entry.line}: [专则2] English full name for "
                             f"`{entry.title}` must use paired half-width parentheses"
                         )
             if not (
@@ -370,7 +370,7 @@ def full_editorial_issues(text: str) -> tuple[list[str], list[str]]:
                 and re.search(r"[（(][^）)]*[A-Za-z][^）)]*[）)]", plain_first_sentence)
             ):
                 warnings.append(
-                    f"line {entry.line}: [WARNING][专则第2条] `{entry.title}` appears "
+                    f"line {entry.line}: [WARNING][专则2] `{entry.title}` appears "
                     "to be an abbreviation; verify its Chinese translation and English "
                     "full-name format"
                 )
@@ -381,14 +381,14 @@ def full_editorial_issues(text: str) -> tuple[list[str], list[str]]:
             and not ABBREVIATION_FORMAT_RE.fullmatch(first_sentence)
         ):
             errors.append(
-                f"line {entry.line}: [专则第2条] `{entry.title}` gives an abbreviation "
+                f"line {entry.line}: [专则2] `{entry.title}` gives an abbreviation "
                 "without `Chinese translation，简称 English abbreviation` format"
             )
 
         sense_numbers = [int(match.group(1)) for _, line in entry.body_lines if (match := SENSE_RE.match(line))]
         if sense_numbers and sense_numbers != list(range(1, len(sense_numbers) + 1)):
             errors.append(
-                f"line {entry.line}: [专则第3条] numbered senses for `{entry.title}` "
+                f"line {entry.line}: [专则3] numbered senses for `{entry.title}` "
                 f"must be consecutive from 1; found {sense_numbers}"
             )
 
@@ -397,7 +397,7 @@ def full_editorial_issues(text: str) -> tuple[list[str], list[str]]:
             if definition_key in definitions:
                 first_line, first_title = definitions[definition_key]
                 warnings.append(
-                    f"line {entry.line}: [WARNING][专则第5条] `{entry.title}` has an "
+                    f"line {entry.line}: [WARNING][专则5] `{entry.title}` has an "
                     f"identical first-sense definition to `{first_title}` (line {first_line}); "
                     "review whether the explanations are duplicated"
                 )
@@ -408,7 +408,7 @@ def full_editorial_issues(text: str) -> tuple[list[str], list[str]]:
         for previous, current in zip(section_entries, section_entries[1:]):
             if term_sort_key(previous.title) > term_sort_key(current.title):
                 errors.append(
-                    f"line {current.line}: [通则第3条] `{current.title}` is out of order "
+                    f"line {current.line}: [通则3] `{current.title}` is out of order "
                     f"after `{previous.title}` in section `{section}`"
                 )
 
@@ -420,12 +420,12 @@ def full_editorial_issues(text: str) -> tuple[list[str], list[str]]:
     seen_anchors: set[str] = set()
     for anchor_id in anchor_ids:
         if anchor_id in seen_anchors:
-            errors.append(f"[通则第5条] duplicate anchor id `{anchor_id}`")
+            errors.append(f"[通则5] duplicate anchor id `{anchor_id}`")
         seen_anchors.add(anchor_id)
     for anchor_id, line_number in generated_heading_lines.items():
         if anchor_id in seen_anchors:
             errors.append(
-                f"line {line_number}: [通则第5条] Markdown heading anchor "
+                f"line {line_number}: [通则5] Markdown heading anchor "
                 f"`#{anchor_id}` conflicts with an explicit anchor"
             )
         seen_anchors.add(anchor_id)
@@ -438,9 +438,9 @@ def full_editorial_issues(text: str) -> tuple[list[str], list[str]]:
             for label, target in LINK_RE.findall(line):
                 links_by_entry[entry.line].append((label, target, line_number))
                 reference_rule = (
-                    "通则第4条"
+                    "通则4"
                     if re.search(r"(?:比较|参见|参看|又见|见)(?!于)", line)
-                    else "通则第6条"
+                    else "通则6"
                 )
                 if target not in seen_anchors:
                     errors.append(
@@ -451,7 +451,7 @@ def full_editorial_issues(text: str) -> tuple[list[str], list[str]]:
                     r"(?:比较|参见|参看|又见|见)(?!于)", line
                 ):
                     errors.append(
-                        f"line {line_number}: [通则第4条] reference to `#{target}` "
+                        f"line {line_number}: [通则4] reference to `#{target}` "
                         "points to a section heading, not an independent H3 term"
                     )
                 elif target not in anchor_to_entry and target not in section_anchors:
@@ -461,7 +461,7 @@ def full_editorial_issues(text: str) -> tuple[list[str], list[str]]:
                     )
                 elif target in anchor_to_entry and anchor_to_entry[target] is entry:
                     errors.append(
-                        f"line {line_number}: [通则第6条] `{entry.title}` links to itself "
+                        f"line {line_number}: [通则6] `{entry.title}` links to itself "
                         f"through `#{target}`"
                     )
 
@@ -502,7 +502,7 @@ def full_editorial_issues(text: str) -> tuple[list[str], list[str]]:
                 }
                 if target_entry.line not in linked_targets:
                     warnings.append(
-                        f"line {line_number}: [WARNING][通则第6条] possible mention of "
+                        f"line {line_number}: [WARNING][通则6] possible mention of "
                         f"`{target_entry.title}` in `{source.title}` is unlinked; "
                         "link it if both terms have the same referent"
                     )
@@ -528,14 +528,14 @@ def print_category_counts(issues: list[str]) -> None:
         for issue in issues
         if (
             match := re.search(
-                r"(?:\[WARNING\])?\[((?:通则|专则)第\d+条|结构检查|格式检查)\]",
+                r"(?:\[WARNING\])?\[((?:通则|专则)\d+|结构检查|格式检查)\]",
                 issue,
             )
         )
     )
     report_order = [
-        *(f"通则第{number}条" for number in range(1, 7)),
-        *(f"专则第{number}条" for number in range(1, 6)),
+        *(f"通则{number}" for number in range(1, 7)),
+        *(f"专则{number}" for number in range(1, 6)),
         "结构检查",
         "格式检查",
     ]
