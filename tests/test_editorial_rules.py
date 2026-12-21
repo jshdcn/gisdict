@@ -224,6 +224,34 @@ class EditorialRuleTests(unittest.TestCase):
         )
         self.assertFalse(any("possible mention of `Beta`" in warning for warning in warnings))
 
+    def test_ignores_english_full_names_in_half_width_parentheses(self):
+        text = (
+            "## [A]\n\n### Alpha\n"
+            "阿尔法协会(Alpha Beta Society)。\n\n"
+            "### Beta\n贝塔。\n"
+        )
+        warnings = full_editorial_warnings(text)
+        self.assertFalse(any("possible mention of `Beta`" in warning for warning in warnings))
+
+    def test_ignores_full_names_followed_by_a_comma(self):
+        text = (
+            "## [A]\n\n### Alpha\n"
+            "阿尔法(Alpha Beta Society)，又称甲。\n\n"
+            "### Beta\n贝塔。\n"
+        )
+        warnings = full_editorial_warnings(text)
+        self.assertFalse(any("possible mention of `Beta`" in warning for warning in warnings))
+
+    def test_ignores_single_word_parenthetical_mentions(self):
+        text = "## [A]\n\n### Alpha\n阿尔法，即(Beta)。\n\n### Beta\n贝塔。\n"
+        warnings = full_editorial_warnings(text)
+        self.assertFalse(any("possible mention of `Beta`" in warning for warning in warnings))
+
+    def test_ignores_full_width_parenthetical_mentions(self):
+        text = "## [A]\n\n### Alpha\n阿尔法（Beta Gamma）。\n\n### Beta\n贝塔。\n"
+        warnings = full_editorial_warnings(text)
+        self.assertFalse(any("possible mention of `Beta`" in warning for warning in warnings))
+
     def test_letter_section_heading_provides_its_bookmark(self):
         errors = full_editorial_errors(
             "## [A]\n\n### Alpha\n参见 [A section](#a)。\n"

@@ -24,6 +24,8 @@ ABBREVIATION_FORMAT_RE = re.compile(
     rf"{ENGLISH_ABBREVIATION}[”\"'`]?$"
 )
 ENGLISH_PARENTHETICAL_RE = re.compile(r"[（(]([^()（）]*[A-Za-z][^()（）]*)[）)]")
+# 括注（半角或全角的括号内容）不参与通则第6条的提及扫描，见 mask_parentheticals。
+PARENTHETICAL_RE = re.compile(r"[（(][^（）()]*[）)]")
 
 # 通则第4条列举的跳转字样：“比较”、“参见”、“参看”、“见”、“又见”。
 REFERENCE_MARKERS = ("比较", "参见", "参看", "见", "又见")
@@ -180,6 +182,17 @@ def is_disambiguation_entry(
 def markdown_heading_slug(title: str) -> str:
     slug = re.sub(r"[^\w -]", "", title.casefold())
     return re.sub(r"\s+", "-", slug.strip())
+
+
+def mask_parentheticals(line: str) -> str:
+    """Blank out parenthetical content before the 通则第6条 mention scan.
+
+    括注里放的是译名、英文全称、举例之类附注，按专则第2条这类内容要保持完整，
+    不能拆开加链；因此括号内的文字不参与提及扫描。半角与全角括号同样处理，
+    掩码保持长度不变，行号与列偏移不受影响。
+    """
+
+    return PARENTHETICAL_RE.sub(lambda match: " " * len(match.group(0)), line)
 
 
 def markdown_heading_anchors(
@@ -489,9 +502,10 @@ def full_editorial_issues(text: str) -> tuple[list[str], list[str]]:
     for source in entries:
         for line_number, line in source.body_lines:
             without_links = LINK_RE.sub(lambda match: " " * len(match.group(0)), line)
+            searchable = mask_parentheticals(without_links)
             if mention_re is None:
                 continue
-            for match in mention_re.finditer(without_links):
+            for match in mention_re.finditer(searchable):
                 target_entry = title_to_entry.get(match.group(0).casefold())
                 if target_entry is None or target_entry is source:
                     continue
