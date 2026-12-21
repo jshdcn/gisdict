@@ -297,8 +297,8 @@ Ada语言，一种计算机语言。是美国国防部的标准高级语言，�
 ### ALU
 算术和逻辑单元(Arithmetic and Logic Unit)。中央处理器中执行程序和进行基本数值运算的核心部件。
 
-### Amein\!
-其界面介于ArcMap和UMN Mapserver之间。AmeiN\!写了一个ArcMap下的扩展，把UMN Mapserver写成了ArcMap的一个组件，同时也编写了它的项目文件，转换了它的许多实例。
+### Amein!
+其界面介于ArcMap和UMN Mapserver之间。AmeiN!写了一个ArcMap下的扩展，把UMN Mapserver写成了ArcMap的一个组件，同时也编写了它的项目文件，转换了它的许多实例。
 
 ### AMG
 澳大利亚墨卡托网络(Australian Mercator Grid)。澳大利亚墨卡托网格是直到最近才推出的一套澳大利亚地理坐标体系的标准。这一系统称作澳大利亚地球中心基准系。
@@ -2587,7 +2587,7 @@ Mapbender客户端套件软件包提供用户界面以显示、导航和查询[O
 ### MapInfo
 地图信息系统。MapInfo Professional 是 MapInfo 公司开发的桌面地图信息系统，可在客户机/服务器环境下实现电子地图的显示、管理、建立和修改，以及地图对象与关系数据库记录的双向查询和专题制图。
 
-### MapIt\!
+### MapIt!
 一个网络应用，让你通过你的浏览器巡航柵格地图，缩放、选择图上经鉴定的对象和对象类。
 
 ### MapJunction
@@ -3264,8 +3264,8 @@ SPECPR是一个互动的一维阵列处理系统，是反射光谱分析所需�
 ### Spherekit
 一个综合性空间插值和比较空间插值算法工具包。它基于UNIX，包括了完整的图形用户界面。使用[GMT](#bookmark-kix-nqidjgmoler1)显示插值域。
 
-### SplatSPLAT\!
-一个射频信号传播、损失和地形分析工具，用于20MHz至20GHz频段。
+### Splat
+SPLAT!一个射频信号传播、损失和地形分析工具，用于20MHz至20GHz频段。
 
 ### Spring
 一个先进的[GIS](#bookmark-kix-mqaq4kwf7jvw)和遥感的图像处理系统，有一个面向对象数据模型，在单一环境提供栅格、矢量数据代表。
