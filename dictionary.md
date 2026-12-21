@@ -1542,7 +1542,7 @@ $$
 用Javascript写就的[Mapserver](#bookmark-id-db93c8a04f22)网络客户端。
 
 ### gecko.NET Library and Web Service
-一个自由、开源、原生的微软.NET GIS地图网络服务、可视化控制和库，用于支持.NET用户控制和库的软件开发环境。你可以将gecko.NET用于以Microsoft Visual Basic.NET、Visual C\#.NET和任何支持.NET平台的语言所写的应用。
+一个自由、开源、原生的微软.NET GIS地图网络服务、可视化控制和库，用于支持.NET用户控制和库的软件开发环境。你可以将gecko.NET用于以Microsoft Visual Basic.NET、Visual C#.NET和任何支持.NET平台的语言所写的应用。
 
 ### geGIS
 一个基于[WMS](#bookmark-id-saiou28dryd2)和SOAP服务的地理电子服务框架。客户端是一个瘦客户端浏览器应用，可以可视化和编辑提交数据。它其实就是一个定制的XML。
@@ -1875,7 +1875,7 @@ GeoRuby从特制的[OGC](#bookmark-id-yy0cmup49k22)“简单SQL特征”提供�
 自由的基于Java的制图工具包，允许地图在网页浏览器上交互式浏览，而无需专门的服务器端的支持。
 
 ### Geotools.Net
-一套.Net类，有助于处理地理信息。该项目始于从Java移植到C\#的JTS 1.2。它实现了以下OpenGIS规范：简单功能规范、坐标转换服务。其他功能包括：读写已知二进制文件、输出到[SVG](#bookmark-id-xw2prpaiu4kj)、ESRI shapefile格式导入和导出。
+一套.Net类，有助于处理地理信息。该项目始于从Java移植到C#的JTS 1.2。它实现了以下OpenGIS规范：简单功能规范、坐标转换服务。其他功能包括：读写已知二进制文件、输出到[SVG](#bookmark-id-xw2prpaiu4kj)、ESRI shapefile格式导入和导出。
 
 ### Geovision
 一家地球信息服务公司，是Blackhawk geometrics的一个分支，公司本部位于南加利福尼亚。Geovision公司提供一系列高质量地理数据查询、分析和图像服务，应用于工程、环境、地下水、矿产勘探和考古等。
@@ -2753,7 +2753,7 @@ NCAR图形。是一个基于Fortran和C的科学可视化软件包。
 一个Java小程序，允许在任何启用了Java的浏览器上看矢量地图。NetMaps可以加载和显示[ArcInfo](#bookmark-kix-oi7q1mqb85n)的shape文件（SHP/DBF）和[MapInfo](#mapinfo)的MIF/MID文件。
 
 ### NetTopologySuite
-网络拓扑套件是[JTS](#bookmark-id-41317d276c20)的C\#/.NET移植。这一项目的主要目标是提供.NET下的快速可靠的[GIS](#bookmark-kix-mqaq4kwf7jvw)解决方案，包括所有.NET平台、PocketPC和Sql Server 2005（通过CLR集成）。项目还包括另一些[SharpMap](#sharpmap)的.NET库，集成了从诸如Shape文件格式读写的功能，坐标变换和投影，等等。
+网络拓扑套件是[JTS](#bookmark-id-41317d276c20)的C#/.NET移植。这一项目的主要目标是提供.NET下的快速可靠的[GIS](#bookmark-kix-mqaq4kwf7jvw)解决方案，包括所有.NET平台、PocketPC和Sql Server 2005（通过CLR集成）。项目还包括另一些[SharpMap](#sharpmap)的.NET库，集成了从诸如Shape文件格式读写的功能，坐标变换和投影，等等。
 
 ### network
 1. 一列表示区域内资源移动可能性路径的弧。
@@ -3195,16 +3195,19 @@ Sol Katz开发的一份转换[SDTS](#bookmark-id-wdesp785801o)为[DEM](#bookmark
 一个简单的C [API](#bookmark-kix-g15nae72mj4l)，用于读写ArcView Shapefiles。
 
 ### SharpMap
-一个易用的地图渲染，可以渲染[GIS](#bookmark-kix-mqaq4kwf7jvw)数据，用于网页和桌面应用。引擎以C\#书写，基于.NET 2.0框架。
+一个易用的地图渲染，可以渲染[GIS](#bookmark-kix-mqaq4kwf7jvw)数据，用于网页和桌面应用。引擎以C#书写，基于.NET 2.0框架。
 
 ### SharpShape
-ShapeLib.dll（http\://shapelib.maptools.org）中wrapper类的C\#源代码：一个shape文件（shp、shx和dbf）读写库。ShoreShore项目的目标是设计、实施和评价一个持久化对象系统，服务于各种各样的目标应用，包括软硬件[CAD](#cad)系统、持续性编程语言、地理信息系统、卫星数据仓库和多媒体应用。
+ShapeLib.dll（http://shapelib.maptools.org）中wrapper类的C#源代码：一个shape文件（shp、shx和dbf）读写库。
+
+### Shore
+Shore项目的目标是设计、实施和评价一个持久化对象系统，服务于各种各样的目标应用，包括软硬件[CAD](#cad)系统、持续性编程语言、地理信息系统、卫星数据仓库和多媒体应用。
 
 ### SHPTRANS
 高精度、超高性能的NTv2数据变换和投影实用工具，读写shape文件。
 
 ### Simple Map Client
-简单地图客户端。是允许浏览OpenGIS [WMS](#bookmark-id-saiou28dryd2)的Java应用。SPECPRSPECPR是一个互动的一维阵列处理系统，是反射光谱分析所需工具。它还有做其他工作和分析x,y配对数据的工具。
+简单地图客户端。是允许浏览OpenGIS [WMS](#bookmark-id-saiou28dryd2)的Java应用。
 
 ### Simple Map Server
 简单地图服务器。生产符合OpenGIS1.0.0和1.1规范的地理图片。
@@ -3254,6 +3257,9 @@ ShapeLib.dll（http\://shapelib.maptools.org）中wrapper类的C\#源代码：�
 
 ### Spatial Query
 空间查询。一种基于要素与其他要素的空间关系来识别要素的选择方法。空间查询使用拓扑谓词（如相交、包含、位于内部和穿越）来查找满足特定空间条件的要素。
+
+### SPECPR
+SPECPR是一个互动的一维阵列处理系统，是反射光谱分析所需工具。它还有做其他工作和分析x,y配对数据的工具。
 
 ### Spherekit
 一个综合性空间插值和比较空间插值算法工具包。它基于UNIX，包括了完整的图形用户界面。使用[GMT](#bookmark-kix-nqidjgmoler1)显示插值域。
