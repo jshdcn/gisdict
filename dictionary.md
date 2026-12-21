@@ -3198,7 +3198,7 @@ Sol Katz开发的一份转换[SDTS](#bookmark-id-wdesp785801o)为[DEM](#bookmark
 一个易用的地图渲染，可以渲染[GIS](#bookmark-kix-mqaq4kwf7jvw)数据，用于网页和桌面应用。引擎以C#书写，基于.NET 2.0框架。
 
 ### SharpShape
-ShapeLib.dll（http://shapelib.maptools.org）中wrapper类的C#源代码：一个shape文件（shp、shx和dbf）读写库。
+ShapeLib.dll（<http://shapelib.maptools.org>）中wrapper类的C#源代码：一个shape文件（shp、shx和dbf）读写库。
 
 ### Shore
 Shore项目的目标是设计、实施和评价一个持久化对象系统，服务于各种各样的目标应用，包括软硬件[CAD](#cad)系统、持续性编程语言、地理信息系统、卫星数据仓库和多媒体应用。
