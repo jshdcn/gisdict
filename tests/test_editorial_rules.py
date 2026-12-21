@@ -265,5 +265,15 @@ class EditorialRuleTests(unittest.TestCase):
         self.assertTrue(any("identical first-sense definition" in warning for warning in warnings))
 
 
+    def test_abbreviation_warning_ignores_link_parentheses(self):
+        text = (
+            "## [A]\n\n### AAT\n弧段属性表，用于 [Alpha](#alpha)。\n\n"
+            "### Alpha\n阿尔法。\n"
+        )
+        warnings = full_editorial_warnings(text)
+        self.assertTrue(
+            any("`AAT` appears to be an abbreviation" in warning for warning in warnings)
+        )
+
 if __name__ == "__main__":
     unittest.main()

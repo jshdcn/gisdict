@@ -307,10 +307,14 @@ def full_editorial_issues(text: str) -> tuple[list[str], list[str]]:
                     "translation as a complete first sentence"
                 )
 
-        if is_acronym(entry.title):
+        is_reference_entry = first_definition.startswith(
+            ("见", "參", "参", "比較", "比较")
+        )
+        if is_acronym(entry.title) and not is_reference_entry:
             first_sentence = re.split(r"[。！？]", first_definition, maxsplit=1)[0]
+            # 链接语法 `[X](#x)` 里的括号不是英文全称括号，须先还原为纯文本再判断。
+            plain_first_sentence = LINK_RE.sub(r"\1", first_sentence)
             if not is_disambiguation_entry(entry, sense_lines):
-                plain_first_sentence = LINK_RE.sub(r"\1", first_sentence)
                 for match in ENGLISH_PARENTHETICAL_RE.finditer(plain_first_sentence):
                     parenthetical = match.group(0)
                     if parenthetical[0] != "(" or parenthetical[-1] != ")":
@@ -319,8 +323,8 @@ def full_editorial_issues(text: str) -> tuple[list[str], list[str]]:
                             f"`{entry.title}` must use paired half-width parentheses"
                         )
             if not (
-                CHINESE_RE.search(first_sentence)
-                and re.search(r"[（(][^）)]*[A-Za-z][^）)]*[）)]", first_sentence)
+                CHINESE_RE.search(plain_first_sentence)
+                and re.search(r"[（(][^）)]*[A-Za-z][^）)]*[）)]", plain_first_sentence)
             ):
                 warnings.append(
                     f"line {entry.line}: [WARNING][专则第2条] `{entry.title}` appears "
