@@ -93,6 +93,20 @@ def parse_document(text: str) -> tuple[list[Entry], list[tuple[int, str]], dict[
     return entries, sections, anchor_lines
 
 
+def section_sort_key(section: str) -> tuple[int, int | str] | None:
+    """合法节名 `[0]`-`[9]`、`[A]`-`[Z]` 的排序键；非法节名返回 None。
+
+    只定义合法性与先后次序，不要求各节齐全（通则第5条）。
+    """
+    if len(section) != 1:
+        return None
+    if section in "0123456789":
+        return (0, int(section))
+    if "A" <= section <= "Z":
+        return (1, section)
+    return None
+
+
 def character_order(char: str) -> tuple[int, object]:
     if char.isspace():
         return (0, "")
@@ -203,29 +217,27 @@ def full_editorial_issues(text: str) -> tuple[list[str], list[str]]:
     lines = text.splitlines()
     entries, sections, anchor_lines = parse_document(text)
 
-    # 通则第5条只要求同一起始字母的词条成段并以 `[X]` 标出；没有词条的字母
-    # 不设小标题，因此这里只校验分节的先后次序，不要求 `[0]`-`[Z]` 齐全。
-    section_order = {
-        section: index
-        for index, section in enumerate(
-            ["0", "1", "2", "3", *"ABCDEFGHIJKLMNOPQRSTUVWXYZ"]
-        )
-    }
-    previous_index = -1
+    # 通则第5条只要求成段词条以 `[X]` 标出；没有词条的字母不设小标题。
+    # 这里只校验节名合法性与先后次序，不要求各节齐全。
+    previous_key: tuple[int, int | str] | None = None
     for line_number, section in sections:
-        index = section_order.get(section)
-        if index is None:
+        key = section_sort_key(section)
+        if key is None:
             errors.append(
                 f"line {line_number}: [通则第5条] unknown section `[{section}]`; "
-                "sections must be `[0]`, `[1]`, `[2]`, `[3]`, or `[A]` through `[Z]`"
+                "sections must be `[0]` through `[9]` or `[A]` through `[Z]`"
             )
             continue
-        if index <= previous_index:
+        if previous_key is not None and key == previous_key:
+            errors.append(
+                f"line {line_number}: [通则第5条] duplicate section `[{section}]`"
+            )
+        elif previous_key is not None and key < previous_key:
             errors.append(
                 f"line {line_number}: [通则第5条] section `[{section}]` is out of order; "
-                "sections must follow `[0]`, `[1]`, `[2]`, `[3]`, `[A]` through `[Z]`"
+                "sections must follow `[0]` through `[9]`, then `[A]` through `[Z]`"
             )
-        previous_index = index
+        previous_key = key
 
     for line_number, line in enumerate(lines, start=1):
         if line.startswith("## ") and not H2_RE.fullmatch(line):
@@ -243,6 +255,20 @@ def full_editorial_issues(text: str) -> tuple[list[str], list[str]]:
     definitions: dict[str, tuple[int, str]] = {}
 
     for entry in entries:
+        if section_sort_key(entry.section) is not None:
+            first_char = entry.title[:1]
+            if first_char.isascii() and first_char.isalpha():
+                expected_section = first_char.upper()
+            elif first_char.isdigit():
+                expected_section = first_char
+            else:
+                expected_section = ""
+            if expected_section and expected_section != entry.section:
+                errors.append(
+                    f"line {entry.line}: [通则第5条] term `{entry.title}` starts "
+                    f"with `{expected_section}` but is filed under `[{entry.section}]`"
+                )
+
         normalized = entry.title.casefold()
         if normalized in title_lines:
             errors.append(
