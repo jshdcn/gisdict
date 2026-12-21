@@ -607,6 +607,9 @@ Chameloen技术是网页地图领域一项革命性的进步，由DM Solutions�
 ### Cocoon ArcIMS
 使用Apache Cocoon在ArcIMS上执行wrapper。
 
+### COG
+云优化[GeoTIFF](#geotiff)(Cloud Optimized GeoTIFF)。为云存储优化的GeoTIFF文件，通过将内部数据组织为瓦片和概览，支持通过HTTP范围请求进行高效的部分读取。COG允许应用程序仅流式传输大型栅格文件中需要的部分，而无需下载整个数据集。
+
 ### Column
 1. 列。在矩阵元素中，垂直方向的一排元素叫做一列。例如，一张80列的卡片，每列有12个穿孔位置，一列就是指80列中的一列。又如在数值表中，垂直方向的一排数也称为一列。
 2. 同[digit place](#bookmark-id-w5nikpud4bsg)。
@@ -1369,6 +1372,9 @@ FeatureX项目的目标是建设一个自主、互动的特征提取封装，最
 ### FIVIMS
 粮食不安全和脆弱信息编绘系统(Food Insecurity and Vulnerability Information and Mapping Systems)。
 
+### FlatGeobuf
+一种基于flatbuffers的高性能地理数据二进制编码格式。FlatGeobuf具有空间索引以支持快速随机访问，并支持流式传输，非常适合大型数据集和Web应用程序。它存储单图层矢量数据。
+
 ### FlightGear
 Flight Gear项目正致力于建立一个先进的飞行模拟器的框架，发展和追求有趣的飞行模拟器设想。正在制定一个坚实的基础，来让有兴趣贡献的人士扩充它。
 
@@ -1704,7 +1710,7 @@ Geocom的收集翻译工具的页面。
 一个根据IP地址查询位置的[API](#bookmark-kix-g15nae72mj4l)的集成。它支持对国家、地区、城市、纬度和经度的查询。
 
 ### GeoJasPer
-一个自由、开源和地理支持的命令行JPEG2000转换器，亦即，在两种地理信息格式GeoTiff和GeoJp2之间进行图像转换。
+一个自由、开源和地理支持的命令行JPEG2000转换器，亦即，在两种地理信息格式[GeoTiff](#geotiff)和GeoJp2之间进行图像转换。
 
 ### GeoJSON
 一种使用JSON编码地理数据结构的开放标准格式。GeoJSON支持的几何类型包括点（[Point](#point)）、线串（[LineString](#linestring)）、多边形（[Polygon](#polygon)）、多点（[MultiPoint](#multipoint)）、多线串（[MultiLineString](#multilinestring)）、多多边形（[MultiPolygon](#multipolygon)）和几何集合（[GeometryCollection](#geometry-collection)）。默认使用WGS 84坐标参考系。
@@ -1762,6 +1768,9 @@ Geocom的收集翻译工具的页面。
 ### GeoPackage
 一种基于SQLite的开放、标准、跨平台容器，用于存储地理空间数据。GeoPackage可以同时包含矢量要素和栅格瓦片金字塔，以及元数据和扩展。它由[OGC](#ogc)设计，作为Shapefile的现代替代方案。
 
+### GeoParquet
+一种在Apache Parquet文件中存储地理空间矢量数据的规范。GeoParquet将Parquet的列式存储效率与标准化几何编码相结合，非常适合在云数据仓库中进行大规模地理空间分析。
+
 ### geoprocessing and network analysis system
 地理处理和网络分析系统。结合地理标志符或地理编码，主要用作地理分析的计算机系统。最普通的应用是利用[DIME](#bookmark-id-l7y7zaoh3b5n)文件进行规划， 人口普查或统计区域标志符（包含地址的数据记录）。
 
@@ -1793,6 +1802,9 @@ GeoRuby从特制的[OGC](#bookmark-id-yy0cmup49k22)“简单SQL特征”提供�
 
 ### geostatistics
 地质统计学，地统计学。以区域化变量为基础，以变异函数为主要工具，研究那些在空间分布上既有随机性又有结构性的自然现象的科学。凡是要研究空间分布数据的结构性和随机性，并对这批数据进行最优无偏内插估计，或要模拟这批数据的离散性、波动性时，均可应用地质统计学理论及相应的方法。相关术语：[Kriging](#bookmark-id-qer9kzbitx0k)。 
+
+### GeoTIFF
+一种公共领域元数据标准，将地理空间信息（坐标系、地图投影、基准面）嵌入TIFF图像文件中。GeoTIFF是分发栅格地理空间数据（如卫星影像和高程模型）最常用的格式。
 
 ### GeoToad
 通过选择缓存和收集数据，帮助加速乏味的地缓存的自由软件。
@@ -1932,6 +1944,9 @@ GPStrans与Garmin全球定位系统接收机通讯，允许用户以之上传下
 
 ### gpsutils
 这个项目的目的是开发开源GPS软件库及应用。兴趣特别集中于开发软件，允许由低成本的OEM单元，如Garmin GPS35 TracPak，对伪距/载波相位数据进行后处理。
+
+### GPX
+一种用于[GPS](#bookmark-id-5r4p8547148j)数据的XML模式，包括航点、轨迹和路线。GPX是GPS设备与软件应用程序之间交换GPS数据的标准格式。它存储纬度、经度、海拔和时间戳信息。
 
 ### Grace
 一个所见即所得的二维绘图工具，用于X窗口系统和M\*tif。
@@ -2205,7 +2220,7 @@ iGMT以Tcl/Tk语言写成，为[GMT](#bookmark-kix-nqidjgmoler1)提供一个图�
 一个鲁棒的工具和库集，能读、写、操纵许多格式（超过68种）的图像，包括众所周知的TIFF、JPEG、PNG、PDF、PhotoCD，以及GIF。
 
 ### Imagine Reader
-该阅读器包括一个C++ [API](#bookmark-kix-g15nae72mj4l)，可以阅读任何Erdas Imagine的信息，分层文件、结构文件，以及高水准的将地相关数据向GeoTIFF转换的程序。
+该阅读器包括一个C++ [API](#bookmark-kix-g15nae72mj4l)，可以阅读任何Erdas Imagine的信息，分层文件、结构文件，以及高水准的将地相关数据向[GeoTIFF](#geotiff)转换的程序。
 
 ### InetAddressLocator
 自称全宇宙最快、最准确的IP地理位置系统。专家建立。免费分发。
@@ -2535,6 +2550,9 @@ Mapbender客户端套件软件包提供用户界面以显示、导航和查询[O
 ### MB-System
 一个开源的软件包，处理和显示测深和反散射映像数据来源于多波段、干涉、侧声纳。
 
+### MBTiles
+一种基于SQLite的规范，用于在单个文件中存储瓦片地图数据。MBTiles将栅格或矢量瓦片金字塔打包，以便高效存储和传输。该格式被地图服务器和移动应用程序广泛支持。
+
 ### MDI
 多文档界面(Multiple Document Interface)。由微软开发的多文档界面，由菜单、按钮、工具和窗口组成。
 
@@ -2640,6 +2658,9 @@ NCAR图形。是一个基于Fortran和C的科学可视化软件包。
 
 ### NET WORK
 是ARC/INFO的软件产品，它通过线性网进行地址匹配，地理编码，定位，选择路线以及路径查找。
+
+### NetCDF
+一组用于面向数组的科学数据的软件库和自描述、机器无关的数据格式。在[GIS](#bookmark-kix-mqaq4kwf7jvw)中，NetCDF常用于气候数据、海洋观测和其他多维环境数据集。
 
 ### NetMaps
 一个Java小程序，允许在任何启用了Java的浏览器上看矢量地图。NetMaps可以加载和显示[ArcInfo](#bookmark-kix-oi7q1mqb85n)的shape文件（SHP/DBF）和MapInfo的MIF/MID文件。
@@ -2897,6 +2918,9 @@ Perl数据语言(Perl Data Language)，简称PDL。为标准的Perl提供紧密�
 
 ### PloneMap
 一个基于MapServer的Plone图形应用。它允许在Plone站点内创建交互地图。网络访问者可以巡航地图而共同浏览或编辑地理位置数据。 PloneMap在Plone内容管理系统上增加了地理代表。
+
+### PMTiles
+一种用于地图瓦片金字塔的单文件存档格式，专为云原生访问设计。PMTiles支持HTTP范围请求，无需瓦片服务器。它可以包含栅格或矢量瓦片，并包含目录以支持快速瓦片查找。
 
 ### Point
 点。最简单的几何类型，表示由X和Y（以及可选的Z）坐标定义的空间中的单个位置。点用于表示城市、气象站、水井或任何基于位置的离散要素。
@@ -3188,6 +3212,9 @@ TOPAZ（地形参数）是一个自动数字景观分析工具，用于地形评
 
 <a id="bookmark-id-dzkvvnex3796"></a>
 
+### TopoJSON
+[GeoJSON](#geojson)的扩展，用于编码拓扑结构。TopoJSON通过将几何之间的共享边界表示为弧来消除冗余，可显著减小复杂数据集的文件大小。它保留拓扑关系，支持网格生成和合并等操作。
+
 ### TOPP
 开放规划项目。
 
@@ -3279,9 +3306,15 @@ WAILI小波变换库。它包括一些基于小波的基本图像处理任务进
 
 <a id="bookmark-id-saiou28dryd2"></a>
 
+### WKT
+一种用于表示矢量几何对象和坐标参考系的文本标记语言。WKT以人类可读的字符串表示几何，如[POINT](#point)(0 0)或[POLYGON](#polygon)((0 0, 1 0, 1 1, 0 1, 0 0))。广泛用于空间数据库中。
+
 ### WMS
 1. 网页地图服务(Web Map Service)。
 2. 网页地图服务器(Web Map Server)。
+
+### WMTS
+网络地图瓦片服务(Web Map Tile Service)。一种[OGC](#ogc)标准，用于通过网络提供预渲染、缓存的地图瓦片。WMTS比[WMS](#wms)更快地提供底图，因为瓦片是预生成和缓存的。它使用固定的瓦片网格和预定义的缩放级别。
 
 ### Workflow
 SuperWorkflow是北京超图地理信息技术有限公司开发的一套基于[RDBMS](#bookmark-id-d5dw0kpvrutd)的工作流管理系统（WFMS），系统支持Oracle和SQL Server等关系数据库，遵从WFMC的规范。
