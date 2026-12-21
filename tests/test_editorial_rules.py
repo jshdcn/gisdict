@@ -275,5 +275,17 @@ class EditorialRuleTests(unittest.TestCase):
             any("`AAT` appears to be an abbreviation" in warning for warning in warnings)
         )
 
+    def test_reference_markers_follow_guideline_wording(self):
+        for marker in ("比较", "参见", "参看", "见", "又见"):
+            text = (
+                f"## [A]\n\n### AAT\n{marker} [Alpha](#alpha)。\n\n"
+                "### Alpha\n阿尔法。\n"
+            )
+            warnings = full_editorial_warnings(text)
+            self.assertFalse(
+                any("`AAT` appears to be an abbreviation" in w for w in warnings),
+                f"跳转字样“{marker}”应豁免缩写全称检查",
+            )
+
 if __name__ == "__main__":
     unittest.main()
