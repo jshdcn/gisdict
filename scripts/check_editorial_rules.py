@@ -203,13 +203,29 @@ def full_editorial_issues(text: str) -> tuple[list[str], list[str]]:
     lines = text.splitlines()
     entries, sections, anchor_lines = parse_document(text)
 
-    expected_sections = ["0", "1", "2", "3", *"ABCDEFGHIJKLMNOPQRSTUVWXYZ"]
-    actual_sections = [section for _, section in sections]
-    if actual_sections != expected_sections:
-        errors.append(
-            "[通则第5条] section headings must be ordered as "
-            "`[0]`, `[1]`, `[2]`, `[3]`, `[A]` through `[Z]`"
+    # 通则第5条只要求同一起始字母的词条成段并以 `[X]` 标出；没有词条的字母
+    # 不设小标题，因此这里只校验分节的先后次序，不要求 `[0]`-`[Z]` 齐全。
+    section_order = {
+        section: index
+        for index, section in enumerate(
+            ["0", "1", "2", "3", *"ABCDEFGHIJKLMNOPQRSTUVWXYZ"]
         )
+    }
+    previous_index = -1
+    for line_number, section in sections:
+        index = section_order.get(section)
+        if index is None:
+            errors.append(
+                f"line {line_number}: [通则第5条] unknown section `[{section}]`; "
+                "sections must be `[0]`, `[1]`, `[2]`, `[3]`, or `[A]` through `[Z]`"
+            )
+            continue
+        if index <= previous_index:
+            errors.append(
+                f"line {line_number}: [通则第5条] section `[{section}]` is out of order; "
+                "sections must follow `[0]`, `[1]`, `[2]`, `[3]`, `[A]` through `[Z]`"
+            )
+        previous_index = index
 
     for line_number, line in enumerate(lines, start=1):
         if line.startswith("## ") and not H2_RE.fullmatch(line):

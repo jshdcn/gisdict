@@ -254,6 +254,21 @@ class EditorialRuleTests(unittest.TestCase):
         self.assertFalse(any("must have a bookmark on its first term" in error for error in errors))
         self.assertFalse(any("links to missing bookmark `#a`" in error for error in errors))
 
+    def test_allows_sections_without_terms(self):
+        errors = full_editorial_errors("## [C]\n\n### Clip\n裁剪。\n")
+        self.assertFalse(any("out of order" in error for error in errors))
+        self.assertFalse(any("must be ordered as" in error for error in errors))
+
+    def test_reports_out_of_order_sections(self):
+        errors = full_editorial_errors(
+            "## [B]\n\n### Buffer\n缓冲区。\n\n## [A]\n\n### Alpha\n阿尔法。\n"
+        )
+        self.assertTrue(any("section `[A]` is out of order" in error for error in errors))
+
+    def test_reports_unknown_section(self):
+        errors = full_editorial_errors("## [AB]\n\n### Alpha\n阿尔法。\n")
+        self.assertTrue(any("unknown section `[AB]`" in error for error in errors))
+
     def test_reports_repeated_explanations_as_warnings(self):
         text = (
             "## [A]\n\n### Alpha\n用于描述地理空间数据的特殊信息。\n\n"
