@@ -611,7 +611,7 @@ AVPython在ArcView GIS里内嵌了一个Python程序语言。借此，我们可�
 载列了计算几何的程序和软件包。
 
 ### CGM
-计算机图形元文件(Computer Graphics Metafile)。一种图形交换标准，即 ANSI X3.122-1986 与 ISO 8632-1986，面向图形输出文件格式。
+计算机图形元文件(Computer Graphics Metafile)。一种图形交换标准，即ANSI X3.122-1986与ISO 8632-1986，面向图形输出文件格式。
 
 ### Chameleon
 Chameloen技术是网页地图领域一项革命性的进步，由DM Solutions开发，旨在创建高度定制化和适应性的环境，部署和管理网页地图应用。
@@ -1076,7 +1076,7 @@ DB2关系型数据库是基于SQL的关系型数据库产品。它能满足各�
 <a id="bookmark-kix-z9l52m9o2tve"></a>
 
 ### DEM
-数字高程模型(Digital Elevation Model)。
+数字高程模型(Digital Elevation Model)。数字高程模型是描述地面高程空间分布的有序数值阵列，代表去除植被和建筑物后裸露地面高程的栅格数据集。DEM以规则网格存储高程值，是地形分析、流域划定、山体阴影、坡度/坡向计算和水文建模的基础。
 
 ### DEM Tools
 这个包有助于预览[DEM](#bookmark-kix-z9l52m9o2tve)数据集和在这个星球的不同位置漫步虚拟时空。
@@ -1237,11 +1237,7 @@ MicroStation的DGN（ISFF）阅读器。
 离散数据。用字符（包括数字）标识的数据。
 
 ### Disk
-磁盘。具有磁表面的圆盘形磁记录媒体。它是磁盘存储器的一个重要组成部分。磁盘分为硬磁盘和软磁盘两类。在硬磁盘中，主要有直径为14英寸、8英寸和
-
-5.25英寸等几种。其中，以14英寸磁盘的生产历史最长，已有单片盒式、多片盘组、数据模件和头盘组件等多种产品。在软磁盘中，主要有直径为8英寸和
-5.25英寸的单片可换式两种，也有直径比
-5.25英寸更小的单片软磁盘和采用多片盘组的软磁盘。
+磁盘。具有磁表面的圆盘形磁记录媒体。它是磁盘存储器的一个重要组成部分。磁盘分为硬磁盘和软磁盘两类。在硬磁盘中，主要有直径为14英寸、8英寸和5.25英寸等几种。其中，以14英寸磁盘的生产历史最长，已有单片盒式、多片盘组、数据模件和头盘组件等多种产品。在软磁盘中，主要有直径为8英寸和5.25英寸的单片可换式两种，也有直径比5.25英寸更小的单片软磁盘和采用多片盘组的软磁盘。
 
 ### Diskette
 软磁盘。通常指直径为8英寸的标准软磁盘。它可分为单面型和双面型两类，每类又可分为单密度型和倍密度型两种。
@@ -1297,10 +1293,11 @@ Drawmap是制图封装，使用来自[USGS](#bookmark-id-qgqkul4120xg)的数据�
 ### DRDS
 分布式关系数据库结构(Distributed Relational Database Structure)。分布式关系数据库结构是一个跨IBM平台访问、遵循SQL标准的数据库信息的IBM标准。它是IBM的信息仓库框架中的重要组成部分，该框架定义了庞大的后台服务器，客户机可通过较小的基于工作组的中介服务器来访问它。它具有下列功能：（1）定义了客户机和后台数据库之间的接口协议。（2）提供了IBM的[DB2](#db2)、DBM、SQL／DS和SQL／400数据库系统的互连框架。（3）支持多供应商提供的数据库系统。（4）支持分布式数据库上的事务（工作单元） 处理。
 
+### DSM
+数字表面模型(Digital Surface Model)。二维地表的连续变量的数字化表达。代表地球表面高程（包括其上所有物体如建筑物、植被和基础设施）的栅格数据集。典型数字地表模型主要用于描述地形、地貌、水文或流域。DSM与代表裸露地面的[DEM](#dem)不同。DSM与DEM之间的差异可得到要素高度。
+
 ### DTM
-数字高程模型(Digital Terrain Model)，又称数字地形模型。  
-1. 数字高程模型是描述地面高程空间分布的有序数值阵列。在一般情况下，其高程用Z轴表示，它的空间分布用X、Y水平坐标系统来描述，也可用经度L，纬度B来描述高程的分布。
-2. 二维地表的连续变量的数字化表达。典型数字地表模型主要用于描述地形、地貌、水文或流域。
+数字地形模型(Digital Terrain Model)。裸露地面表面的表示。在一般情况下，其高程用Z轴表示，它的空间分布用X、Y水平坐标系统来描述，也可用经度L，纬度B来描述高程的分布，可能包含额外的断裂线和散点以更好地模拟地形特征（如山脊、溪流和断裂线）。DTM有时与[DEM](#dem)互换使用，但严格来说DTM可以包含矢量元素。
 
 ### DX90
 DX90数据交换格式(Data eXchange '90)。数据数字化转换的一种数据格式。被常用的硬件和系统支持。
@@ -1330,7 +1327,7 @@ DX90数据交换格式(Data eXchange '90)。数据数字化转换的一种数据
 <a id="bookmark-id-j7s91n9oxr5o"></a>
 
 ### elevation
-高程。
+高程。一个点相对于参考面（通常为平均海平面或大地水准面）的高度。高程数据存储在DEM中，对于地形分析、洪水建模、可视域分析和3D可视化至关重要。
 
 ### Ellipsoid
 椭球体。用于近似地球形状的数学表面。椭球体由其半长轴（赤道半径）和扁率定义。不同的椭球体在世界不同地区提供更好的局部拟合。WGS 84椭球体的半长轴为6,378,137米。
@@ -1462,7 +1459,7 @@ FreeType项目开发自由、便携、优质的数字印刷软件解决方案。
 一条弧的两个数字化终点之中的第一个。
 
 ### Fulcrum
-一个自由的Java库，其中包括用户界面组件、数据模型，和有用的实用程序来帮助Java开发者建设分布式地图应用。Fulcrum库还可用于其它目的，当前攻关的是创建通过网络消费地图数据的应用。数据源可以是独立的开放源，也可以是商业的地图服务器，还可以是更加复杂的，如[OGC](#bookmark-id-yy0cmup49k22)网络服务。
+一个自由的Java库，其中包括用户界面组件、数据模型，和有用的实用程序来帮助Java开发者建设分布式地图应用。Fulcrum库还可用于其它目的，当前攻关的是创建通过网络消费地图数据的应用。数据源可以是独立的开放源，也可以是商业的地图服务器，还可以是更加复杂的，如[OGC](#ogc)网络服务。
 
 ### functional surface
 函数面。对任意给定的X、Y值存储对应子值的面表示。[TIN](#bookmark-id-3dkny2lfup9e)将数据表示为函数面。函数面也称作2.5维面。
@@ -1755,7 +1752,7 @@ Geocom的收集翻译工具的页面。
 地理信息系统，简称[GIS](#bookmark-kix-mqaq4kwf7jvw)。
 
 ### geography network
-地理信息网络。随着用地理的思维方式对组织结构进行调整或重构并解决问题的价值日益体现， 人们对可方便地获取地理信息的需求也不断增长。为此，[ESRI](#bookmark-id-9ngj1fc372d7)提出了自己的基于Internet的地理信息发布和共享方案——地理信息网络。 地理信息网络是一个地理信息用户和提供商的全球性网络。该网络利用Internet的基础设施向用户的浏览器和桌面[GIS](#bookmark-kix-mqaq4kwf7jvw)系统提供地理信息。这些地理信息包括未经加工的数据、地图或一些与此相关的高级服务，如：生态制图、洪灾制图、地址匹配以及网络路径分析等。地理信息网络还是一个全球性的联合体（Community） ，政府和商业用户、数据提供商、服务提供商等，无论大小，凡加入其中者，均承诺使地理信息得到更广泛的使用。地理信息网络的主旨，即是地理信息的广泛共享。地理信息网络的用户通过地理信息网络提供的联机目录或频道指南，可发现可用的地理信息。频道指南提供一个可供地理网络用户查询所有可用地理信息和服务的索引。每个频道有一个或几个服务。地理信息及使用该信息的服务可放在Internet上任一服务器上，用户可通过普通的浏览器或地理信息网络认可的桌面GIS系统对其进行访问。 地理信息网络是一个开放的系统。 任何人只要有Internet浏览器即可使用该网络。 地理信息网络的技术已被[OGC](#bookmark-id-yy0cmup49k22)（Open GIS Consortium）用作WEB制图测试平台。 
+地理信息网络。随着用地理的思维方式对组织结构进行调整或重构并解决问题的价值日益体现， 人们对可方便地获取地理信息的需求也不断增长。为此，[ESRI](#bookmark-id-9ngj1fc372d7)提出了自己的基于Internet的地理信息发布和共享方案——地理信息网络。 地理信息网络是一个地理信息用户和提供商的全球性网络。该网络利用Internet的基础设施向用户的浏览器和桌面[GIS](#bookmark-kix-mqaq4kwf7jvw)系统提供地理信息。这些地理信息包括未经加工的数据、地图或一些与此相关的高级服务，如：生态制图、洪灾制图、地址匹配以及网络路径分析等。地理信息网络还是一个全球性的联合体（Community） ，政府和商业用户、数据提供商、服务提供商等，无论大小，凡加入其中者，均承诺使地理信息得到更广泛的使用。地理信息网络的主旨，即是地理信息的广泛共享。地理信息网络的用户通过地理信息网络提供的联机目录或频道指南，可发现可用的地理信息。频道指南提供一个可供地理网络用户查询所有可用地理信息和服务的索引。每个频道有一个或几个服务。地理信息及使用该信息的服务可放在Internet上任一服务器上，用户可通过普通的浏览器或地理信息网络认可的桌面GIS系统对其进行访问。地理信息网络是一个开放的系统。任何人只要有Internet浏览器即可使用该网络。地理信息网络的技术已被[OGC](#ogc)用作WEB制图测试平台。 
 
 ### geoid
 大地水准面。一个假想的与处于流体平衡状态海洋面（无波浪、潮汐、海流和大气压力变化引起的扰动）重合并延伸向大陆且包围整个地球的重力等位面。
@@ -1844,7 +1841,7 @@ Geocom的收集翻译工具的页面。
 见[geo-relational model](#bookmark-id-dfz4m9m3eca9)。
 
 ### GeoRuby
-GeoRuby从特制的[OGC](#bookmark-id-yy0cmup49k22)“简单SQL特征”提供几何数据类型。一个铁路插件提供通过透明方式管理[PostGIS](#bookmark-id-d6b4cc5076c4)几何列的功能。
+GeoRuby从特制的[OGC](#ogc)“简单SQL特征”提供几何数据类型。一个铁路插件提供通过透明方式管理[PostGIS](#bookmark-id-d6b4cc5076c4)几何列的功能。
 
 <a id="bookmark-kix-mu6vzsab1cbx"></a>
 
@@ -1887,7 +1884,7 @@ GeoRuby从特制的[OGC](#bookmark-id-yy0cmup49k22)“简单SQL特征”提供�
 一项使用[VRML](#bookmark-id-o65edth3om9)97为表现和表达地理数据提供支持的尝试。
 
 ### GeOxygene
-空间数据GeOxygene的目的是提供一个开放的框架，实现[OGC](#bookmark-id-yy0cmup49k22)/[ISO](#bookmark-id-1bdc45196d16)的规格，开发和部署[GIS](#bookmark-kix-mqaq4kwf7jvw)的应用。这是[IGN](#bookmark-id-ru1egoxi8z1z)的COGIT实验室一个开放源码的贡献。在LGPL协议下发布。GeOxygene基于Java和开源技术，为用户提供可扩展的对象数据模型（地理特征、几何、拓扑和元数据）遵循地理信息领域的[OGC](#bookmark-id-yy0cmup49k22)规范和[ISO](#bookmark-id-1bdc45196d16)标准。开源的Java开发接口支持，GeoAPI项目，已经列入计划。
+空间数据GeOxygene的目的是提供一个开放的框架，实现[OGC](#ogc)/[ISO](#bookmark-id-1bdc45196d16)的规格，开发和部署[GIS](#bookmark-kix-mqaq4kwf7jvw)的应用。这是[IGN](#bookmark-id-ru1egoxi8z1z)的COGIT实验室一个开放源码的贡献。在LGPL协议下发布。GeOxygene基于Java和开源技术，为用户提供可扩展的对象数据模型（地理特征、几何、拓扑和元数据）遵循地理信息领域的OGC规范和[ISO](#bookmark-id-1bdc45196d16)标准。开源的Java开发接口支持，GeoAPI项目，已经列入计划。
 
 <a id="bookmark-id-x79nohhapbye"></a>
 
@@ -1958,8 +1955,11 @@ GNU图像处理程序(the Gnu Image Manipulation Program)。这是一个免费�
 ### GLONASS
 全球定轨导航卫星系统(Global Orbiting Navigation Satellite System)。俄罗斯研制的卫星定位系统， 采用频分多址的方式区别卫星，有别于[GPS](#bookmark-id-5r4p8547148j)的码分多址。目前GLONASS有11颗卫星在轨，9颗正常工作。
 
+### GML
+GML是一个基于XML的地理信息编码框架，为[OGC](#ogc)所建议采用。用于建模地理信息，包括几何、拓扑、坐标参考系和要素属性。
+
 ### GML4J
-一个便利的Java [API](#bookmark-kix-g15nae72mj4l)，与地理标记语言协同作业。GML是一个基于XML的地理信息编码框架，为[OGC](#bookmark-id-yy0cmup49k22)所建议采用。
+一个便利的Java [API](#bookmark-kix-g15nae72mj4l)，与地理标记语言（[GML](#gml)）协同作业。
 
 <a id="bookmark-kix-nqidjgmoler1"></a>
 
@@ -2258,7 +2258,7 @@ UNIX平台的移动地图软件。Hugo可以以[XPM](#bookmark-id-6epi7pu2h24j)�
 交互式图形设计软件(Interactive Graphics Design Software)。一种交互式图形设计与制图的数据格式及其软件。
 
 ### iGeoPortal
-这是首次发布的deegree iGeoPortal。[Deegree](#bookmark-kix-i6ej4w3jqr0h)新的客户/门户组件是一个模块化客户端，其配置给予[OGC](#bookmark-id-yy0cmup49k22)网站地图上下文格式/文书。不同的模块能够提供网页地图客户端功能以及地名词典客户端、目录客户端或[WFS](#bookmark-id-qjytct2hagmj)客户端的功能。
+这是首次发布的deegree iGeoPortal。[Deegree](#bookmark-kix-i6ej4w3jqr0h)新的客户/门户组件是一个模块化客户端，其配置给予[OGC](#ogc)网站地图上下文格式/文书。不同的模块能够提供网页地图客户端功能以及地名词典客户端、目录客户端或[WFS](#bookmark-id-qjytct2hagmj)客户端的功能。
 
 ### IGES
 初始图形交换规范(Initial Graphics Exchange Specification)。一种通用的数据交换格式，用于 [CAD](#cad) 数据的传输。
@@ -2423,7 +2423,7 @@ Kosmo用Java程序语言执行，在[JUMP](#bookmark-id-29ae72984d45)下开发�
 <a id="bookmark-id-qer9kzbitx0k"></a>
 
 ### Kriging
-克里津插值。
+克里津插值。一种高级地统计插值方法，使用采样数据的空间相关结构（变异函数）在未采样位置做出最优预测。克里津同时提供预测值和不确定性估计，使其特别适用于科学应用。
 
 ### kvwmap
 一个为电子政务系统设计的复杂的WebGIS客户端和服务器解决方案，写于[PHP](#bookmark-id-uealax4s0qfl)语言，使用UMN地图服务器技术、MySQL和PostgreSQL/[PostGIS](#bookmark-id-d6b4cc5076c4)数据库、[SVG](#bookmark-id-xw2prpaiu4kj)，等等。
@@ -2582,7 +2582,7 @@ LX查看器，是一个允许你打开、查看、打印DWG或[DXF](#bookmark-id
 地图到页面变换。对图页进行定位和比例缩放的过程，控制地图坐标转换成显示器或绘图仪页面上的图形。
 
 ### Mapbender
-Mapbender客户端套件软件包提供用户界面以显示、导航和查询[OGC](#bookmark-id-yy0cmup49k22) [WMS](#bookmark-id-saiou28dryd2)适配地图服务。Mapbender客户端套件还含有用户和组管理端口，并且提供使用网页地图服务存取地图的功能。
+Mapbender客户端套件软件包提供用户界面以显示、导航和查询[OGC](#ogc) [WMS](#bookmark-id-saiou28dryd2)适配地图服务。Mapbender客户端套件还含有用户和组管理端口，并且提供使用网页地图服务存取地图的功能。
 
 ### MapInfo
 地图信息系统。MapInfo Professional 是 MapInfo 公司开发的桌面地图信息系统，可在客户机/服务器环境下实现电子地图的显示、管理、建立和修改，以及地图对象与关系数据库记录的双向查询和专题制图。
@@ -2715,7 +2715,7 @@ MP2KML将.mp文件(Garmin IMG地图文件的开放替代格式)转换为.kml文�
 格网点。格网中的一个取样点，相对于一个公共原点，各格网点在 x、y 方向的间隔固定，并包含该位置的地面高程 Z；地形表面以外的格网点代表表面上的洞，记为空值。
 
 ### MySQL Spatial
-MySQL遵从[OGC](#bookmark-id-yy0cmup49k22)格式实现的空间扩展。
+MySQL遵从[OGC](#ogc)格式实现的空间扩展。
 
 ## [N]
 ### NAD83
@@ -2821,13 +2821,11 @@ Nunaliit框架旨在使网际地图制造——讲述故事和探索空间、时
 ### ODBC
 开放数据库互连(Open Database Connectivity)。用于与微软开发的数据库管理系统通信的标准应用程序接口。
 
-<a id="bookmark-id-yy0cmup49k22"></a>
-
 ### OGC
-开放地理空间协会(Open Geospatial Consortium)。由软件商、学院、政府机构、顾问和软件集成人员组成的群体，致力于开放系统地学处理，他们的首要目标是形成一个开放地理数据交互处理规范（OpenGIS）。
+开放地理空间协会(Open Geospatial Consortium或Open GIS Consortium)。由软件商、学院、政府机构、顾问和软件集成人员组成的群体，致力于开放系统地学处理，他们的首要目标是形成一个开放地理数据交互处理规范（OpenGIS）。OGC标准包括[WMS](#wms)、[WFS](#bookmark-id-qjytct2hagmj)、WCS、[GeoPackage](#geopackage)、[GML](#gml)等众多广泛采用的规范，用于实现[GIS](#bookmark-kix-mqaq4kwf7jvw)系统之间的互操作性。
 
 ### OGCConnector
-OGC连接器。是一个开源ArcIMS服务连接，由位于密苏里州罗拉的美国地质调查局中部大陆测绘中心开发。OGCConnector工具支持[OGC](#bookmark-id-yy0cmup49k22) [SLD](#bookmark-id-d8vs1q8tyxb)格式，正确掌握重投影需求，由于它可以连接ArcIMS服务连接器，维护相同的证明需要ArcIMS Servlet认证。
+OGC连接器。是一个开源ArcIMS服务连接，由位于密苏里州罗拉的美国地质调查局中部大陆测绘中心开发。OGCConnector工具支持[OGC](#ogc) [SLD](#bookmark-id-d8vs1q8tyxb)格式，正确掌握重投影需求，由于它可以连接ArcIMS服务连接器，维护相同的证明需要ArcIMS Servlet认证。
 
 <a id="bookmark-id-120c08e68e31"></a>
 
@@ -2918,7 +2916,7 @@ OpenLayers简化了在任意网页中放入动态地图。它可以从任意源�
 由[OSF](#bookmark-id-4mgy62s6oesz)开发的用于UNIX工作站环境下的工业标准图形用户接口。
 
 ### osgPlanet
-一个在OpenSceneGraph、libwms、[OSSIM](#bookmark-id-6f0c3a16496e)之上建立的三维地理空间查看器。灵感来自BlueMarbleViewer，osgPlanet扩展空间查看，在网络上获得本地地理格式、高程数据集，和[OGC](#bookmark-id-yy0cmup49k22)的[WMS](#bookmark-id-saiou28dryd2)接口。 osgPlanet是一个C++库，包含了作为示范的osgplanetviewer。
+一个在OpenSceneGraph、libwms、[OSSIM](#bookmark-id-6f0c3a16496e)之上建立的三维地理空间查看器。灵感来自BlueMarbleViewer，osgPlanet扩展空间查看，在网络上获得本地地理格式、高程数据集，和[OGC](#ogc)的[WMS](#bookmark-id-saiou28dryd2)接口。 osgPlanet是一个C++库，包含了作为示范的osgplanetviewer。
 
 <a id="bookmark-id-y1t58xrhwyt5"></a>
 
@@ -3221,7 +3219,7 @@ Shore项目的目标是设计、实施和评价一个持久化对象系统，服
 <a id="bookmark-id-d8vs1q8tyxb"></a>
 
 ### SLD
-渲层描述符(Styled Layer Descriptor)。
+渲层描述符(Styled Layer Descriptor)。由[OGC](#ogc)开发的XML模式，用于描述地图图层的外观。SLD提供了一种标准化方式来定义符号化规则，包括地理要素的颜色、宽度、图案和标注。
 
 ### Slope
 坡度。每个单元处地形表面的陡峭程度或梯度，从[DEM](#dem)计算。坡度通常以度（0-90）或百分比上升表示。它是地形分析、侵蚀建模、适宜性分析和工程应用的基础。
@@ -3475,7 +3473,7 @@ WAILI小波变换库。它包括一些基于小波的基本图像处理任务进
 <a id="bookmark-id-qjytct2hagmj"></a>
 
 ### WFS
-1. 网页要素服务(Web Feature Service)。
+1. 网页要素服务(Web Feature Service)。一种[OGC](#ogc)标准接口，用于通过网络请求地理要素。WFS允许客户端从服务器查询、检索和操作矢量要素数据。它支持GetCapabilities、DescribeFeatureType和GetFeature等操作。
 2. 网页要素服务器(Web Feature Server)。
 
 ### WinDisp
@@ -3487,7 +3485,7 @@ WAILI小波变换库。它包括一些基于小波的基本图像处理任务进
 一种用于表示矢量几何对象和坐标参考系的文本标记语言。WKT以人类可读的字符串表示几何，如[POINT](#point)(0 0)或[POLYGON](#polygon)((0 0, 1 0, 1 1, 0 1, 0 0))。广泛用于空间数据库中。
 
 ### WMS
-1. 网页地图服务(Web Map Service)。
+1. 网页地图服务(Web Map Service)。一种[OGC](#ogc)标准，提供简单的HTTP接口来请求地理配准的地图图像。WMS在服务器端渲染地图并返回图像（PNG、JPEG）而非原始数据。它支持GetMap、GetCapabilities和GetFeatureInfo操作。
 2. 网页地图服务器(Web Map Server)。
 
 ### WMTS
