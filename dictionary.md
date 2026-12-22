@@ -436,7 +436,7 @@ Ada语言，一种计算机语言。是美国国防部的标准高级语言，�
 <a id="bookmark-id-af5dyndtm748"></a>
 
 ### ArcFM
-[Arc/Info](#bookmark-kix-oi7q1mqb85n)公共设施管理器(Arc Facility Manager)。为满足公共事业机构在公共设施规划、管理和服务方面的需要，美国[ESRI](#bookmark-id-9ngj1fc372d7)公司与它的合作伙伴Miner and Miner公司推出了ArcFM。ArcFM是个新的基于Arc/Info的应用软件，它允许电力、煤气以及给排水等市政部门在一个完全规则化的环境下管理、维护、修改和模拟自己的设施。该软件易于安装和使用，并可以扩充和定制。ArcFM特别强调软件工程和用户界面设计等现代概念，用Arc/Info的ODE（Open Development Environment）模块和Visual Basic 5.0开发而成。ArcFM的版本管理系统具有长事务和短事务处理机制。ArcFM作为完全开放的系统，可借助于SDE让所有的[GIS](#gis)数据存储于工业标准的数据库中（例如Oracle或SQL Server等）。 ArcFM的客户端是基于Windows NT的，使用Visual Basic作为开发环境。程序的版本管理系统允许修改人员和设计人员工作在同一区域的不同数据版本上，出色地解决了最终修改SDE数据库时所产生的冲突。ArcFM允许用户跨数据无缝管理公用设施，这种管理可基于单个地图要素。进一步来讲，这些数据可以与第三方的系统相连接，形成真正的企业化系统。
+[Arc/Info](#bookmark-kix-oi7q1mqb85n)公共设施管理器(Arc Facility Manager)。为满足公共事业机构在公共设施规划、管理和服务方面的需要，美国[ESRI](#bookmark-id-9ngj1fc372d7)公司与它的合作伙伴Miner and Miner公司推出了ArcFM。ArcFM是个新的基于Arc/Info的应用软件，它允许电力、煤气以及给排水等市政部门在一个完全规则化的环境下管理、维护、修改和模拟自己的设施。该软件易于安装和使用，并可以扩充和定制。ArcFM特别强调软件工程和用户界面设计等现代概念，用Arc/Info的ODE（Open Development Environment）模块和Visual Basic 5.0开发而成。ArcFM的版本管理系统具有长事务和短事务处理机制。ArcFM作为完全开放的系统，可借助于SDE让所有的[GIS](#gis)数据存储于工业标准的数据库中（例如Oracle或SQL Server等）。ArcFM的客户端是基于Windows NT的，使用Visual Basic作为开发环境。程序的版本管理系统允许修改人员和设计人员工作在同一区域的不同数据版本上，出色地解决了最终修改SDE数据库时所产生的冲突。ArcFM允许用户跨数据无缝管理公用设施，这种管理可基于单个地图要素。进一步来讲，这些数据可以与第三方的系统相连接，形成真正的企业化系统。
 
 <a id="bookmark-kix-oi7q1mqb85n"></a>
 
@@ -515,7 +515,7 @@ AVPython在ArcView GIS里内嵌了一个Python程序语言。借此，我们可�
 通过一通信链路的数据量。图像数据通常比较大, 所以在不同机器间传输图像数据时需较大的带宽,否则性能将很差。
 
 ### Base map
-底图。包含地理特征物用来叠加主题数据的背景地图。常见底图包括卫星影像、街道地图、地形图和地形视图。底图通常作为预渲染的瓦片图层提供。
+基图，底图。包含地理特征物用来叠加主题数据的背景地图。常见底图包括卫星影像、街道地图、地形图和地形视图。底图通常作为预渲染的瓦片图层提供。
 
 ### Base table
 基表。存放于数据库中的物理表。比较[View](#bookmark-id-ab1be2eb082a)。
@@ -596,7 +596,7 @@ AVPython在ArcView GIS里内嵌了一个Python程序语言。借此，我们可�
 一个涉及建模和检索图形与文字资料的引擎。应用广达[GIS](#gis)、测绘程序、计算机辅助设计，以及不太显眼的项目管理（想想PERT的图表）、[CASE](#bookmark-id-4hmgutz3i6lp)、工具（DFDs、ERDs），以及尚未被利用的功能。
 
 ### CCITT
-国际电报电话咨询委员会。CCITT是联合国设在日内瓦的国际通讯技术委员会。它负责提供关于数据接口、模数转换和数字网络的标准化的建议。
+国际电报电话咨询委员会(Comité Consultatif International Télégraphique et Téléphonique)。CCITT是联合国设在日内瓦的国际通讯技术委员会。它负责提供关于数据接口、模数转换和数字网络的标准化的建议。
 
 ### CD-ROM
 只读光盘(Compact Disc Read-Only Memory)。一种只读的光学存储介质，其卷与文件结构由 [ISO 9660](#iso-9660) 标准规定。
@@ -1057,7 +1057,7 @@ DB2关系型数据库是基于SQL的关系型数据库产品。它能满足各�
 2. 数据描述语言(Data Definition Language)。用来定义数据库全局逻辑结构，定义用户逻辑数据结构和定义物理数据库结构。
 
 ### DE-9IM
-一种用于描述和分类两个几何之间空间关系的数学框架。DE-9IM使用3x3矩阵比较每个几何的内部、边界和外部，以确定它们的拓扑关系。
+维度扩展九交叉模型(Dimensionally Extended Nine-Intersection Model)。一种用于描述和分类两个几何之间空间关系的数学框架。DE-9IM使用3x3矩阵比较每个几何的内部、边界和外部，以确定它们的拓扑关系。
 
 ### decentralized processing
 分散处理。由一计算机网络的各个分部进行的数据处理，或者由该网络系统分布在各处的分部进行的数据处理。分散处理可以利用网络平台的优点将计算、管理等各种处理功能分散到网络上， 而不是将它们集中于单一的数据中心。
