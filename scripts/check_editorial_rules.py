@@ -16,14 +16,22 @@ ANCHOR_RE = re.compile(r'<a id="([^"]+)"></a>')
 LINK_RE = re.compile(r"\[([^\]]+)\]\(#([^)]+)\)")
 CHINESE_RE = re.compile(r"[\u3400-\u4dbf\u4e00-\u9fff]")
 SENSE_RE = re.compile(r"^\s*(\d+)\.\s+")
-ACRONYM_RE = re.compile(r"[A-Z0-9]+(?:[ /+.-][A-Z0-9]+)*")
+ABBREVIATION_TITLE_RE = re.compile(r"[A-Z]{2,}(?:[ /+.-][A-Z]{2,})*")
 ENGLISH_ABBREVIATION = r"(?:\[[A-Za-z][A-Za-z0-9./+-]*\]\([^)\s]+\)|[A-Za-z][A-Za-z0-9./+-]*)"
 EXPLICIT_ABBREVIATION_RE = re.compile(rf"简称\s*[“\"'`]?(?:{ENGLISH_ABBREVIATION})")
 ABBREVIATION_FORMAT_RE = re.compile(
     rf"^[^，,。！？\n]+[，,]\s*简称\s*[“\"'`]?"
     rf"{ENGLISH_ABBREVIATION}[”\"'`]?$"
 )
-ENGLISH_PARENTHETICAL_RE = re.compile(r"[（(]([^()（）]*[A-Za-z][^()（）]*)[）)]")
+# 英文全称括注：内容只能按英文名称形态解释——以拉丁字母开头，其后为字母、数字、
+# 空格、点、逗号、&、撇号、斜杠、加号、连字符，不含中文与其它标点。
+ENGLISH_NAME_RE = re.compile(r"[A-Za-z][A-Za-z0-9 .,&'’/+-]*")
+
+# 全称括注必须紧贴句末标点之前，即“中文翻译(英文全称)。”的句末位置。
+TERMINAL_PARENTHETICAL_RE = re.compile(r"([（(])([^()（）]*)([）)])$")
+
+# 任意位置的括注，仅用于判断句中是否已给出英文全称。
+PARENTHETICAL_RE = re.compile(r"([（(])([^()（）]*)([）)])")
 
 # 通则4列举的跳转字样：“比较”、“参见”、“参看”、“见”、“又见”。
 REFERENCE_MARKERS = ("比较", "参见", "参看", "见", "又见")
@@ -128,12 +136,60 @@ def term_sort_key(title: str) -> tuple[tuple[int, object], ...]:
     return tuple(character_order(char) for char in title.strip())
 
 
-def is_acronym(title: str) -> bool:
-    letters = [char for char in title if char.isalpha()]
-    return (
-        len(letters) >= 2
-        and all(char.isascii() and char.isupper() for char in letters)
-        and bool(ACRONYM_RE.fullmatch(title.strip()))
+def looks_like_abbreviation(title: str) -> bool:
+    """标题是否为疑似英文缩写。
+
+    专则2 只约束“简称”条目的写法，但脚本无从核实某个记号是否真为缩写，
+    因此把范围收窄到可以确定的字形：全部由大写拉丁字母构成（可用空格、
+    `/`、`+`、`.`、`-` 分段，每段至少两个字母），且**不含数字**。
+
+    含数字的记号（`GML4J`、`DB2`、`PROJ.4`、`ISO 8211`、`NAD83`、`1NF` 等）
+    是项目名、产品名、标准编号或版本名，本身没有“英文全称”，不属于简称条目，
+    不参与专则2 的全称判定。
+    """
+    return bool(ABBREVIATION_TITLE_RE.fullmatch(title.strip()))
+
+
+def is_english_name(text: str) -> bool:
+    """括注内容是否为英文名称形态（不含中文、非空、以字母开头）。"""
+    text = text.strip()
+    return bool(text) and not CHINESE_RE.search(text) and bool(ENGLISH_NAME_RE.fullmatch(text))
+
+
+def extract_english_full_name(sentence: str) -> tuple[str, str, str] | None:
+    """从释义句中精确提取“全称位”上的英文全称括注。
+
+    返回 `(全称, 左括号, 右括号)`；不属于英文全称位时返回 `None`。
+
+    全称位须同时满足：
+    1. 括注紧贴句末标点之前——专则2 规定的格式是“中文翻译(英文全称)。”，
+       所以全称括注落在首句句末，句中其它括注不占全称位；
+    2. 剥离 Markdown 链接语法后，内容为非空英文名称：以拉丁字母开头，
+       其后只含字母、数字、空格、点、逗号、`&`、撇号、斜杠、加号、连字符；
+    3. 内容不含中文——中文括注是注释，不是英文全称。
+    """
+    # 链接目标 `(#anchor)` 自带成对括号，先还原为纯文本，避免与括注边界混淆。
+    text = LINK_RE.sub(r"\1", sentence).rstrip()
+    match = TERMINAL_PARENTHETICAL_RE.search(text)
+    if not match:
+        return None
+    opener, inner, closer = match.groups()
+    plain = inner.strip()
+    if not is_english_name(plain):
+        return None
+    return plain, opener, closer
+
+
+def has_latin_parenthetical(sentence: str) -> bool:
+    """句中是否出现含拉丁字母的括注。
+
+    只用于判断“是否已给出英文名称”，以免对已补全称的词条再提示格式；
+    括注是否就是全称、写法是否合规，由 `extract_english_full_name()` 负责。
+    """
+    text = LINK_RE.sub(r"\1", sentence)
+    return any(
+        re.search(r"[A-Za-z]", match.group(2))
+        for match in PARENTHETICAL_RE.finditer(text)
     )
 
 
@@ -353,22 +409,31 @@ def full_editorial_issues(text: str) -> tuple[list[str], list[str]]:
                 )
 
         is_reference_entry = first_definition.startswith(REFERENCE_MARKERS)
-        if is_acronym(entry.title) and not is_reference_entry:
-            first_sentence = re.split(r"[。！？]", first_definition, maxsplit=1)[0]
-            # 链接语法 `[X](#x)` 里的括号不是英文全称括号，须先还原为纯文本再判断。
-            plain_first_sentence = LINK_RE.sub(r"\1", first_sentence)
-            if not is_disambiguation_entry(entry, sense_lines):
-                for match in ENGLISH_PARENTHETICAL_RE.finditer(plain_first_sentence):
-                    parenthetical = match.group(0)
-                    if parenthetical[0] != "(" or parenthetical[-1] != ")":
-                        errors.append(
-                            f"line {entry.line}: [专则2] English full name for "
-                            f"`{entry.title}` must use paired half-width parentheses"
-                        )
-            if not (
-                CHINESE_RE.search(plain_first_sentence)
-                and re.search(r"[（(][^）)]*[A-Za-z][^）)]*[）)]", plain_first_sentence)
-            ):
+        if (
+            looks_like_abbreviation(entry.title)
+            and not is_reference_entry
+            and not is_disambiguation_entry(entry, sense_lines)
+        ):
+            # 先逐义项精确提取英文全称，再只对提取到的全称判格式；
+            # 没提取到全称就只提示，不因句中其它括注报错。
+            full_names = []
+            hinted = False
+            for line_number, definition in sense_lines:
+                sentence = re.split(r"[。！？]", definition.strip(), maxsplit=1)[0]
+                if sentence.startswith(REFERENCE_MARKERS):
+                    continue
+                extracted = extract_english_full_name(sentence)
+                if extracted is None:
+                    hinted = hinted or has_latin_parenthetical(sentence)
+                    continue
+                full_name, opener, closer = extracted
+                full_names.append(full_name)
+                if opener != "(" or closer != ")":
+                    errors.append(
+                        f"line {line_number}: [专则2] English full name for "
+                        f"`{entry.title}` must use paired half-width parentheses"
+                    )
+            if not full_names and not hinted:
                 warnings.append(
                     f"line {entry.line}: [WARNING][专则2] `{entry.title}` appears "
                     "to be an abbreviation; verify its Chinese translation and English "

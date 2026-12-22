@@ -6,7 +6,11 @@ from pathlib import Path
 from unittest.mock import patch
 
 import scripts.check_editorial_rules as checker
-from scripts.check_editorial_rules import full_editorial_errors, full_editorial_warnings
+from scripts.check_editorial_rules import (
+    extract_english_full_name,
+    full_editorial_errors,
+    full_editorial_warnings,
+)
 
 
 class EditorialRuleTests(unittest.TestCase):
@@ -298,6 +302,70 @@ class EditorialRuleTests(unittest.TestCase):
                 any("`AAT` appears to be an abbreviation" in w for w in warnings),
                 f"跳转字样“{marker}”应豁免缩写全称检查",
             )
+
+
+class EnglishFullNameTests(unittest.TestCase):
+    """专则2：先精确提取英文全称，再判格式。"""
+
+    def test_abbreviation_like_titles_exclude_project_and_standard_names(self):
+        for title in ("GIS", "ASPRS", "BRL CAD", "OGC"):
+            self.assertTrue(checker.looks_like_abbreviation(title), title)
+        for title in ("GML4J", "DB2", "PROJ.4", "ISO 8211", "1NF", "NAD83", "GeoKettle", "E-FOTO"):
+            self.assertFalse(checker.looks_like_abbreviation(title), title)
+
+    def test_extracts_full_name_only_from_sentence_final_parenthetical(self):
+        self.assertEqual(
+            extract_english_full_name("美国摄影测量与遥感协会(American Society for Photogrammetry and Remote Sensing)"),
+            ("American Society for Photogrammetry and Remote Sensing", "(", ")"),
+        )
+        self.assertEqual(
+            extract_english_full_name("格林尼治标准时间([Greenwich Mean Time](#gmt))"),
+            ("Greenwich Mean Time", "(", ")"),
+        )
+        self.assertEqual(
+            extract_english_full_name("格林尼治标准时间（[Greenwich Mean Time](#gmt)）"),
+            ("Greenwich Mean Time", "（", "）"),
+        )
+
+    def test_does_not_extract_mid_sentence_or_chinese_parentheticals(self):
+        self.assertIsNone(
+            extract_english_full_name("一个便利的Java API，与地理标记语言(GML)协同作业")
+        )
+        self.assertIsNone(extract_english_full_name("地理信息系统(GIS)是空间信息系统"))
+        self.assertIsNone(extract_english_full_name("阿尔法（中文注释）"))
+        self.assertIsNone(extract_english_full_name("阿尔法"))
+
+    def test_project_name_with_digits_is_not_judged_as_abbreviation(self):
+        text = (
+            "## [G]\n\n### GML4J\n"
+            "一个便利的Java [API](#api)，与地理标记语言（[GML](#gml)）协同作业。\n\n"
+            "### GML\n"
+            "GML是一个基于XML的地理信息编码框架([Geography Markup Language](#gml-entry))。\n\n"
+            "### Geography Markup Language\n地理标记语言。\n\n"
+            "<a id=\"api\"></a>\n### API\n应用程序接口。\n"
+        )
+        errors = full_editorial_errors(text)
+        warnings = full_editorial_warnings(text)
+        self.assertFalse(any("[专则2]" in error for error in errors))
+        self.assertFalse(any("`GML4J`" in warning for warning in warnings))
+
+    def test_mid_sentence_full_width_parenthetical_is_not_a_full_name_slot(self):
+        text = (
+            "## [A]\n\n### ASPRS\n"
+            "该词条释义为（American Society for Photogrammetry and Remote Sensing）所属领域。\n"
+        )
+        self.assertFalse(
+            any("must use paired half-width parentheses" in e for e in full_editorial_errors(text))
+        )
+
+    def test_every_sense_full_name_is_checked(self):
+        text = (
+            "## [A]\n\n### ABC\n"
+            "1. 甲(Alpha Beta Company)。\n"
+            "2. 乙（Alpha Beta Company）。\n"
+        )
+        errors = full_editorial_errors(text)
+        self.assertTrue(any("must use paired half-width parentheses" in e for e in errors))
 
 if __name__ == "__main__":
     unittest.main()
