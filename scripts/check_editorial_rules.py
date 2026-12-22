@@ -23,7 +23,8 @@ ABBREVIATION_FORMAT_RE = re.compile(
     rf"^[^，,。！？\n]+[，,]\s*简称\s*[“\"'`]?"
     rf"{ENGLISH_ABBREVIATION}[”\"'`]?$"
 )
-ENGLISH_PARENTHETICAL_RE = re.compile(r"[（(]([^()（）]*[A-Za-z][^()（）]*)[）)]")
+# 英文全称位：只有首句末尾的括注才可能是“中文翻译(英文全称)。”里的全称。
+TERMINAL_ENGLISH_PARENTHETICAL_RE = re.compile(r"[（(]([^()（）]*[A-Za-z][^()（）]*)[）)]$")
 
 # 通则4列举的跳转字样：“比较”、“参见”、“参看”、“见”、“又见”。
 REFERENCE_MARKERS = ("比较", "参见", "参看", "见", "又见")
@@ -358,7 +359,8 @@ def full_editorial_issues(text: str) -> tuple[list[str], list[str]]:
             # 链接语法 `[X](#x)` 里的括号不是英文全称括号，须先还原为纯文本再判断。
             plain_first_sentence = LINK_RE.sub(r"\1", first_sentence)
             if not is_disambiguation_entry(entry, sense_lines):
-                for match in ENGLISH_PARENTHETICAL_RE.finditer(plain_first_sentence):
+                match = TERMINAL_ENGLISH_PARENTHETICAL_RE.search(plain_first_sentence.rstrip())
+                if match:
                     parenthetical = match.group(0)
                     if parenthetical[0] != "(" or parenthetical[-1] != ")":
                         errors.append(

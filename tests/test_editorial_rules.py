@@ -287,6 +287,16 @@ class EditorialRuleTests(unittest.TestCase):
             any("`AAT` appears to be an abbreviation" in warning for warning in warnings)
         )
 
+    def test_checks_only_sentence_final_parenthetical(self):
+        text = (
+            "## [A]\n\n### API\n应用程序接口。\n\n"
+            "## [G]\n\n### GML\n地理标记语言。\n\n"
+            "### GML4J\n"
+            "一个便利的Java [API](#api)，与地理标记语言（[GML](#gml)）协同作业。\n"
+        )
+        self.assertFalse(any("[专则2]" in error for error in full_editorial_errors(text)))
+        self.assertFalse(any("`GML4J`" in warning for warning in full_editorial_warnings(text)))
+
     def test_reference_markers_follow_guideline_wording(self):
         for marker in ("比较", "参见", "参看", "见", "又见"):
             text = (
