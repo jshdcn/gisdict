@@ -487,10 +487,10 @@ ARC标准栅格图(Arc Standard Raster Graph)。栅格图像数据可以被转�
 一款GNU的作图软件。它可以用于设计城堡、城市、地下城等的地图。AutoREALM主要被用于角色扮演游戏的自定义地图。但也可以用于更多人群。
 
 ### AVCE00
-开源的[ANSI](#bookmark-kix-pbdylc5sgb6i)\-C库，能够使[ArcInfo](#bookmark-kix-oi7q1mqb85n)矢量图形显示为E00格式。它允许你像处理E00一样读写这些二进制文件。
+开源的ANSI-C库，能够使[ArcInfo](#bookmark-kix-oi7q1mqb85n)矢量图形显示为E00格式。它允许你像处理E00一样读写这些二进制文件。
 
 ### AVHRR
-先进甚高分辨率辐射计(Advanced Very High Resolution Radiometer)。NOAA气象卫星上用的一种以扫描方式测量反射和发射电磁辐射的多谱段辐射计。分为1型和2型。AVHRR-1有四个通道，波长范围分别为：0.55-0.9、0.725-1.3、10.5-11.5、 3.55-3.93 微米，地面分辨率为 1.1 公里，地面幅宽为 2400 公里，温度分辨率为0.12K（在300K时），扫描率360转/分钟，数据速率为750千位/秒；AVHRR-2工作谱段增加为5个，即：0.58-0.68、0.725-1.1、3.55-3.93、10.3-11.3、11.5-12.5微米，瞬时地面视场均为1.1公里，总视场±56°，其它参数参考AVHRR-1。
+先进甚高分辨率辐射计(Advanced Very High Resolution Radiometer)。NOAA气象卫星上用的一种以扫描方式测量反射和发射电磁辐射的多谱段辐射计。分为1型和2型。AVHRR-1有四个通道，波长范围分别为：0.55-0.9、0.725-1.3、10.5-11.5、3.55-3.93微米，地面分辨率为1.1公里，地面幅宽为2400公里，温度分辨率为0.12K（在300K时），扫描率360转/分钟，数据速率为750千位/秒；AVHRR-2工作谱段增加为5个，即：0.58-0.68、0.725-1.1、3.55-3.93、10.3-11.3、11.5-12.5微米，瞬时地面视场均为1.1公里，总视场±56°，其它参数参考AVHRR-1。
 
 ### AVPython
 AVPython在ArcView GIS里内嵌了一个Python程序语言。借此，我们可以突破大部分互操作性、可扩展性的障碍，连草根开发者也可以构建现代化的应用。
@@ -515,7 +515,7 @@ AVPython在ArcView GIS里内嵌了一个Python程序语言。借此，我们可�
 通过一通信链路的数据量。图像数据通常比较大, 所以在不同机器间传输图像数据时需较大的带宽,否则性能将很差。
 
 ### Base map
-基图。包含地理特征物用来定位的地图。如道路，通常都存放于基图中。
+底图。包含地理特征物用来叠加主题数据的背景地图。常见底图包括卫星影像、街道地图、地形图和地形视图。底图通常作为预渲染的瓦片图层提供。
 
 ### Base table
 基表。存放于数据库中的物理表。比较[View](#bookmark-id-ab1be2eb082a)。
@@ -1873,7 +1873,7 @@ GeoRuby从特制的[OGC](#ogc)“简单SQL特征”提供几何数据类型。�
 <a id="bookmark-kix-mu6vzsab1cbx"></a>
 
 ### GEOS
-几何引擎—开源(Geometry Engine \- Open Source)。是一个[JTS](#bookmark-id-41317d276c20)的C++移植。因此，它的目的是在C++中包含完整的[JTS](#bookmark-id-41317d276c20)移植。这包括了所有的OpenGIS“简单SQL特征”：空间预测函数和空间操作员，以及具体的JTS拓扑功能，如IsValid()。
+几何引擎—开源(Geometry Engine - Open Source)。是一个[JTS](#bookmark-id-41317d276c20)的C++移植。因此，它的目的是在C++中包含完整的[JTS](#bookmark-id-41317d276c20)移植。这包括了所有的OpenGIS“简单SQL特征”：空间预测函数和空间操作员，以及具体的JTS拓扑功能，如IsValid()。
 
 ### GeoServer
 一个Java J2EE实现的OpenGeospatial网页要素服务器规范，由[TOPP](#bookmark-id-dzkvvnex3796)维护。
@@ -2570,7 +2570,7 @@ libtiff库，以及相关的工具程序，可在32位或64位机上读写TIFF�
 参看[latitude-longitude](#bookmark-id-i7taw1475v3i)。
 
 ### LPGS Lite
-一个POSIX兼容平台的[Landsat](#bookmark-id-438b3dd838f7)\-7 ETM+数据Level0R到Level1G处理器，由马里兰大学开发。
+一个POSIX兼容平台的Landsat-7 ETM+数据Level0R到Level1G处理器，由马里兰大学开发。
 
 ### Lx-Viewer
 LX查看器，是一个允许你打开、查看、打印DWG或[DXF](#bookmark-id-c9071b9f396b)文件的程序，使用AutoCAD关联技术草案。您可以变焦和潘绘图就如在AutoCAD一般。文件可以被存成从AutoCAD2.5到2000版的DWG或[DXF](#bookmark-id-c9071b9f396b)格式再加上BMP和PNG。
@@ -2870,7 +2870,7 @@ OGC连接器。是一个开源ArcIMS服务连接，由位于密苏里州罗拉�
 开放地理数据商店界面(Open Geographic Datastore Interface)。OGDI是一个[API](#bookmark-kix-g15nae72mj4l)，使用一个标准的连接方法，与[GIS](#gis)软件包（应用）和不同的地空间数据产品联合工作。OGDI通过任何TCP/IP网络构建便于散播的客户端/服务器架构，和易于接近几种地理空间数据产品/格式的驱动导向驱动。
 
 ### OGLE
-即OpenGLExtractor。是一个Eyebeam R\&D软件包，允许捕捉和重用来自微软视窗三维应用的三维地理数据。
+即OpenGLExtractor。是一个Eyebeam R&D软件包，允许捕捉和重用来自微软视窗三维应用的三维地理数据。
 
 <a id="bookmark-id-28533df875f6"></a>
 
@@ -3087,7 +3087,7 @@ PostGIS向PostgreSQL对象关系型数据库添加了地理对象支持。其结
 <a id="bookmark-id-160qdlmen3ov"></a>
 
 ### PROJ.4
-PROj.4制图投影库被用于一些开源[GIS](#gis)项目包括[GRASS](#bookmark-kix-te6xldc60hdr)、[MapServer](#bookmark-id-db93c8a04f22)，以及[OGDI](#bookmark-id-120c08e68e31) 。
+一种用于定义坐标参考系转换的库和字符串格式。Proj.4字符串以紧凑文本格式编码[CRS](#crs)参数，如"+proj=utm +zone=32 +datum=WGS84"。Proj.4及其继任者PROJ制图投影库被用于一些开源[GIS](#gis)项目包括[GRASS](#bookmark-kix-te6xldc60hdr)、[MapServer](#bookmark-id-db93c8a04f22)，以及[OGDI](#bookmark-id-120c08e68e31)，是大多数GIS软件中CRS处理的基础。
 
 ### Property
 属性。与地理要素关联的命名值，存储在要素的属性表或属性对象中。在[GeoJSON](#geojson)中，属性以键值对的形式存储在[Feature](#feature)对象的"properties"成员中。
@@ -3469,7 +3469,7 @@ Triangle产生确切的Delaunay三角网、约束Delaunay三角网、控制Delau
 顶点。组成几何一部分的单个坐标点。顶点是线串和多边形的构建块。移动、添加或删除顶点会改变几何的形状。顶点与节点不同，它不一定意味着连通性。
 
 ### VGMap
-Eyebeam R\&D创建的一个新的库，允许设计者、开发者和绘图爱好者在Google Maps上用比标准系统更丰富的手段叠置图层。它被称做VGMap，因为它为令人艳羡的Google Maps [API](#bookmark-kix-g15nae72mj4l)添加了矢量绘图能力。
+Eyebeam R&D创建的一个新的库，允许设计者、开发者和绘图爱好者在Google Maps上用比标准系统更丰富的手段叠置图层。它被称做VGMap，因为它为令人艳羡的Google Maps [API](#bookmark-kix-g15nae72mj4l)添加了矢量绘图能力。
 
 ### vhclmaps
 原ivmaps和vhclserv，是一个地图阅览和空间数据服务的封装，与美国地质调查局所属那样的地图数据库协作。
