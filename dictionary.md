@@ -33,7 +33,7 @@
 <a id="bookmark-id-wrsxquvakujm"></a>
 
 ### AAT
-弧段属性表(Arc Attribute Table)。是[Arc/Info](#bookmark-kix-oi7q1mqb85n)构建弧段[coverage](#bookmark-id-lmhncfnw0awq)拓扑关系时创建的特征属性表，含有七列标准的属性数据，包括起、止点，左右多边形，长度，内部序列号以及特征标识符等。用户可以把弧段的其它相关属性信息加入到AAT中。
+弧段属性表(Arc Attribute Table)。是[Arc/Info](#bookmark-kix-oi7q1mqb85n)构建弧段[coverage](#coverage)拓扑关系时创建的特征属性表，含有七列标准的属性数据，包括起、止点，左右多边形，长度，内部序列号以及特征标识符等。用户可以把弧段的其它相关属性信息加入到AAT中。
 
 ### abscissa
 横坐标。笛卡儿平面坐标系中的x-轴坐标。
@@ -361,7 +361,7 @@ Ada语言，一种计算机语言。是美国国防部的标准高级语言，�
 
 ### annotation
 1. 注记。用以标注图层特征的描述性文字或标志，它只用于显示而不用于分析。
-2. [coverage](#bookmark-id-lmhncfnw0awq)中用于标注其它要素的一个要素类。作为注记存储的信息包括文字、文字显示的位置，以及用于显示的文字符号（颜色、字体、大小等）等，参考[TAT](#bookmark-id-4w8ll5yl8jpp)。
+2. [coverage](#coverage)中用于标注其它要素的一个要素类。作为注记存储的信息包括文字、文字显示的位置，以及用于显示的文字符号（颜色、字体、大小等）等，参考[TAT](#bookmark-id-4w8ll5yl8jpp)。
 
 ### annotation class
 注记类。指在[Arc/Info](#bookmark-kix-oi7q1mqb85n)中，用于标注其它要素的要素类。
@@ -399,7 +399,7 @@ Ada语言，一种计算机语言。是美国国防部的标准高级语言，�
 应用程序接口是应用程序接受来自操作系统或其他程序的服务请求的一组系统命令或规则。它允许你的程序调用可能位于其他机器上的程序。应用程序接口是客户/服务器计算的基础。
 
 ### append
-拼接。把多个[coverage](#bookmark-id-lmhncfnw0awq)合并成一个coverage的一种方法。
+拼接。把多个[coverage](#coverage)合并成一个coverage的一种方法。
 
 ### application
 应用。含有支持特定用户要求的操作和数据处理的活动。
@@ -657,7 +657,7 @@ Chameloen技术是网页地图领域一项革命性的进步，由DM Solutions�
 使用Apache Cocoon在ArcIMS上执行wrapper。
 
 ### COG
-云优化[GeoTIFF](#geotiff)(Cloud Optimized GeoTIFF)。为云存储优化的GeoTIFF文件，通过将内部数据组织为瓦片和概览，支持通过HTTP范围请求进行高效的部分读取。COG允许应用程序仅流式传输大型栅格文件中需要的部分，而无需下载整个数据集。
+云优化GeoTIFF(Cloud Optimized GeoTIFF)。为云存储优化的[GeoTIFF](#geotiff)文件，通过将内部数据组织为瓦片和概览，支持通过HTTP范围请求进行高效的部分读取。COG允许应用程序仅流式传输大型栅格文件中需要的部分，而无需下载整个数据集。
 
 ### Column
 1. 列。在矩阵元素中，垂直方向的一排元素叫做一列。例如，一张80列的卡片，每列有12个穿孔位置，一列就是指80列中的一列。又如在数值表中，垂直方向的一排数也称为一列。
@@ -708,20 +708,19 @@ Chameloen技术是网页地图领域一项革命性的进步，由DM Solutions�
 表面上等值线间的差距。
 
 ### Coordinate
-在指定参照系下确定地点的一组数字,如平面坐标下的(x,y)或三维坐标系下的(x,y,z)坐标代表了地球表面上点与其他地点的相对位置。参见[vector](#bookmark-id-7b73b645719f)和[cartesian coordinate system](#bookmark-id-193fdd258b93)。
+在指定参照系下确定地点的一组数字，如平面坐标下的(x,y)或三维坐标系下的(x,y,z)坐标代表了地球表面上点与其他地点的相对位置。参见[vector](#bookmark-id-7b73b645719f)和[cartesian coordinate system](#bookmark-id-193fdd258b93)。
+
+### Coordinate Precision
+坐标精度。用于表示坐标值的小数位数。更高的精度意味着更多的小数位和更精细的空间分辨率。六位小数的经纬度提供约0.11米的精度，对于大多数GIS应用来说已经足够。
 
 ### Coordinate system
 坐标系。用来在平面上测量水平和垂直距离的参照系。一个坐标系通常由地图工程，球体参照，一个常数、一条或多条平行线、一个中心点和x、y方向来定义，以确定点、线、面特征的位置。
-
-<a id="bookmark-id-lmhncfnw0awq"></a>
 
 ### Cost Distance
 成本距离。一种栅格分析，计算从一组源单元格到每个其他单元格的累积旅行成本，考虑成本表面。成本距离模型考虑障碍、地形难度和其他阻抗因素，超越简单的欧几里得距离。
 
 ### coverage
-图幅。[ArcInfo](#bookmark-kix-oi7q1mqb85n)用于存储地理要素的数据模型，自8.3版本起为[GeoDatabase](#bookmark-id-d3e4g2c8dd7f)所替代。主题相关的数据视为一个单位，一个图幅通常代表单一主题，如土地、河流、道路或用地等。在图幅中存储了主要地学特征（如弧、结点、多边形和标记点等）和次要特征（如潮水、地图扩展、连接和注释等）。在相应的特征属性表中描述和存储了地学特征的属性。。
-
-<a id="bookmark-id-307e6936b377"></a>
+图幅。[ArcInfo](#bookmark-kix-oi7q1mqb85n)用于存储地理要素的数据模型，自8.3版本起为[GeoDatabase](#bookmark-id-d3e4g2c8dd7f)所替代。主题相关的数据视为一个单位，一个图幅通常代表单一主题，如土地、河流、道路或用地等。在图幅中存储了主要地学特征（如弧、结点、多边形和标记点等）和次要特征（如潮水、地图扩展、连接和注释等）。在相应的特征属性表中描述和存储了地学特征的属性。
 
 ### Coverage Gap
 覆盖缺口。基于定义标准缺乏足够服务或数据覆盖的区域。覆盖缺口分析通过比较服务区域、设施位置或数据可用性与需求来识别服务不足的地区。它为在哪里增加新设施或收集更多数据提供决策支持。
@@ -743,13 +742,17 @@ Chameloen技术是网页地图领域一项革命性的进步，由DM Solutions�
 ### CSSM
 空间元数据内容标准(Content Standard for Spatial Metadata)。由[FGDC](#bookmark-id-1mppdypqhow2)发布的描述空间元数据格式的文件。
 
+### CSV
+逗号分隔值(Comma-Separated Values)。一种存储表格数据的纯文本文件格式。在GIS中，含有纬度和经度列的CSV文件可以转换为点要素。由于其简单性和通用支持，CSV是表格地理空间数据交换的常用格式。
+
 ### Cursor
 1. 终端上指向某一处的鼠标图形箭头。
-2. 数据库中指向表中一条记录的一个内部指针,为处理选择的记录提供一种机制,光标逐个移动, 随着显示,查询和修改等操作而进行移动。
+2. 数据库中指向表中一条记录的一个内部指针，为处理选择的记录提供一种机制，光标逐个移动，随着显示、查询和修改等操作而进行移动。
 
 ### Cycle
-1. 在寻找路径时,一个环是一条起始点和终止点相同的路径。
-2. 在跟踪时,一个环是组成一个闭合多边形的弧。顺向和逆向不能在一个环中定义。
+环。
+1. 在寻找路径时，一个环是一条起始点和终止点相同的路径。
+2. 在跟踪时，一个环是组成一个闭合多边形的弧。顺向和逆向不能在一个环中定义。
 
 ### Cylindrical Projection
 圆柱投影。一类将地球投影到圆柱体上的地图投影。圆柱体可以与地球相切或割，可以按正轴（赤道）、横轴或斜轴方向定向。示例包括墨卡托、米勒和等距圆柱投影。
@@ -828,7 +831,7 @@ Chameloen技术是网页地图领域一项革命性的进步，由DM Solutions�
 数据控制。意即数据质量控制，是一个复杂的过程，指从数据质量产生和扩散的所有过程和环节入手，分别采取一定的方法或措施来减少误差。
 
 ### data conversion
-数据转化。将数据从一种格式转变成另一格式。[Arc/Info](#bookmark-kix-oi7q1mqb85n)支持多种地理数据格式的转化，如[DLG](#bookmark-id-b17ef7a292fe)，TIGER，[DXF](#bookmark-id-c9071b9f396b)和[DEM](#bookmark-kix-z9l52m9o2tve)。
+数据转化。将数据从一种格式转变成另一格式，同时保留几何、属性和空间参考信息的过程。格式转换对于不同GIS软件和工作流之间的互操作性至关重要。[Arc/Info](#bookmark-kix-oi7q1mqb85n)支持多种地理数据格式的转化，如[DLG](#bookmark-id-b17ef7a292fe)，TIGER，[DXF](#bookmark-id-c9071b9f396b)和[DEM](#bookmark-kix-z9l52m9o2tve)。
 
 ### data currency
 数据现势性。意即数据的及时更新使收集或处理或分析得到的数据反映了最新的变化趋势。
@@ -1360,7 +1363,7 @@ DX90数据交换格式(Data eXchange '90)。数据数字化转换的一种数据
 
 ### DXF
 1. 数字交换格式(Drawing eXchange Format)。用[ASCII](#bookmark-id-35b8e42cf4a6)码或二进制文件存储矢量数据的格式，AutoCAD和其他一些[CAD](#cad)软件用其来进行数据交换，DXF文件可以转换成[ArcInfo](#bookmark-kix-oi7q1mqb85n)图幅。
-2. 数据交换格式(Data Exchange Format)。以ASCII码或二进制文件储存矢量数据的格式。被AutoCAD和其它计算机辅助软件用作数据交换。DXF文件同[Arc/Info](#bookmark-kix-oi7q1mqb85n)和其它[GIS](#gis)图层间可相互转变。
+2. 数据交换格式(Data eXchange Format)。以ASCII码或二进制文件储存矢量数据的格式。被AutoCAD和其它计算机辅助软件用作数据交换。DXF文件同[Arc/Info](#bookmark-kix-oi7q1mqb85n)和其它[GIS](#gis)图层间可相互转变。
 
 ## [E]
 ### E-FOTO
@@ -1617,7 +1620,7 @@ $$
 一个自由、开源、原生的微软.NET GIS地图网络服务、可视化控制和库，用于支持.NET用户控制和库的软件开发环境。你可以将gecko.NET用于以Microsoft Visual Basic.NET、Visual C#.NET和任何支持.NET平台的语言所写的应用。
 
 ### geGIS
-一个基于[WMS](#bookmark-id-saiou28dryd2)和SOAP服务的地理电子服务框架。客户端是一个瘦客户端浏览器应用，可以可视化和编辑提交数据。它其实就是一个定制的XML。
+一个基于[WMS](#wms)和SOAP服务的地理电子服务框架。客户端是一个瘦客户端浏览器应用，可以可视化和编辑提交数据。它其实就是一个定制的XML。
 
 ### gen2shape
 一个简单的C程序，可以读取[ArcInfo](#bookmark-kix-oi7q1mqb85n)命令生成所要求的数据。在这个文件中的数据将被转换为[shapefile](#shapefile)格式，也就是.shp，.shx和.dbf。
@@ -1927,6 +1930,9 @@ Geocom的收集翻译工具的页面。
 ### Georelational model
 见[geo-relational model](#bookmark-id-dfz4m9m3eca9)。
 
+### GeoRSS
+一种在RSS和Atom网络订阅源中编码地理信息的标准。GeoRSS允许将位置数据嵌入到聚合内容中，使支持位置的订阅源阅读器和地图应用程序能够在地图上绘制订阅条目。
+
 ### GeoRuby
 GeoRuby从特制的[OGC](#ogc)“简单SQL特征”提供几何数据类型。一个铁路插件提供通过透明方式管理[PostGIS](#postgis)几何列的功能。
 
@@ -1942,7 +1948,7 @@ GeoRuby从特制的[OGC](#ogc)“简单SQL特征”提供几何数据类型。�
 地理空间数据。可用于标志地球上的自然地理位置和特征或地势构造和边界的信息。这些信息可以从遥感信息、地图和测量技术等其它事物中获得。
 
 ### Geostar
-吉奥之星。武汉测绘科技大学开发的一个[GIS](#gis)软件平台， 采用面向对象技术， 将网络化和集成化作为软件的基本特征， 将矢量数据、属性数据、影象数据和[DEM](#bookmark-kix-z9l52m9o2tve)数据高度集成，面向大型空间数据库，几乎涉及地理信息系统和遥感应用领域的所有基本功能。矢量数据、属性数据、影象数据和[DEM](#bookmark-kix-z9l52m9o2tve)数据单独建库，分布式管理； 通过集成的界面，可以将四种数据统一调度，无缝漫游，任意开窗放大，实现各种空间操作。Geostar的主要特点是能够执行多种任务，能在集成网络环境下管理各种空间数据，包括影像、数字高程模型、图像和属性数据。
+吉奥之星。武汉测绘科技大学开发的一个[GIS](#gis)软件平台，采用面向对象技术，将网络化和集成化作为软件的基本特征，将矢量数据、属性数据、影象数据和[DEM](#bookmark-kix-z9l52m9o2tve)数据高度集成，面向大型空间数据库，几乎涉及地理信息系统和遥感应用领域的所有基本功能。矢量数据、属性数据、影象数据和DEM数据单独建库，分布式管理；通过集成的界面，可以将四种数据统一调度，无缝漫游，任意开窗放大，实现各种空间操作。Geostar的主要特点是能够执行多种任务，能在集成网络环境下管理各种空间数据，包括影像、数字高程模型、图像和属性数据。
 
 ### geostatistics
 地质统计学，地统计学。以区域化变量为基础，以变异函数为主要工具，研究那些在空间分布上既有随机性又有结构性的自然现象的科学。凡是要研究空间分布数据的结构性和随机性，并对这批数据进行最优无偏内插估计，或要模拟这批数据的离散性、波动性时，均可应用地质统计学理论及相应的方法。
@@ -2042,7 +2048,7 @@ GNU图像处理程序(the Gnu Image Manipulation Program)。这是一个免费�
 全球资源信息系统。地理信息系统的一个分支，是一种运用计算机硬、软件及网络技术，实现对全球资源空间和非空间数据的输入、存储、查询、检索、处理、分析、显示、更新提供应用，以处理全球资源各种空间实体及其关系为主的技术系统。
 
 ### GLONASS
-全球定轨导航卫星系统(Global Orbiting Navigation Satellite System)。俄罗斯研制的卫星定位系统， 采用频分多址的方式区别卫星，有别于[GPS](#gps)的码分多址。目前GLONASS有11颗卫星在轨，9颗正常工作。
+全球定轨导航卫星系统(Global Orbiting Navigation Satellite System)。俄罗斯研制的卫星定位系统，采用频分多址的方式区别卫星，有别于[GPS](#gps)的码分多址。目前GLONASS有11颗卫星在轨，9颗正常工作。
 
 ### GML
 地理标记语言(Geography Markup Language)。GML是一个基于XML的地理信息编码框架，为[OGC](#ogc)所建议采用。用于建模地理信息，包括几何、拓扑、坐标参考系和要素属性。
@@ -2308,7 +2314,7 @@ GNU三角表面库(the GNU Triangulated Surface library)。这是一个开源免
 2. 见[Graphical User Interface](#bookmark-id-kz14jxjvn3s4)。
 
 ### gvSIG
-一个处理地理信息的工具。它有一个友好的界面，并能获得几个（栅格和矢量）格式。它将本地和远程数据通过[WMS](#bookmark-id-saiou28dryd2)和[WFS](#bookmark-id-qjytct2hagmj)集成在单一的视图中。其目的是向最终用户提供地理信息，目前有西班牙语、瓦伦西亚语、英语、法语和意大利语的界面。
+一个处理地理信息的工具。它有一个友好的界面，并能获得几个（栅格和矢量）格式。它将本地和远程数据通过[WMS](#wms)和[WFS](#wfs)集成在单一的视图中。其目的是向最终用户提供地理信息，目前有西班牙语、瓦伦西亚语、英语、法语和意大利语的界面。
 
 ## [H]
 ### hardware
@@ -2358,7 +2364,7 @@ UNIX平台的移动地图软件。Hugo可以以[XPM](#bookmark-id-6epi7pu2h24j)�
 交互式图形设计软件(Interactive Graphics Design Software)。一种交互式图形设计与制图的数据格式及其软件。
 
 ### iGeoPortal
-这是首次发布的deegree iGeoPortal。[Deegree](#bookmark-kix-i6ej4w3jqr0h)新的客户/门户组件是一个模块化客户端，其配置给予[OGC](#ogc)网站地图上下文格式/文书。不同的模块能够提供网页地图客户端功能以及地名词典客户端、目录客户端或[WFS](#bookmark-id-qjytct2hagmj)客户端的功能。
+这是首次发布的deegree iGeoPortal。[Deegree](#bookmark-kix-i6ej4w3jqr0h)新的客户/门户组件是一个模块化客户端，其配置给予[OGC](#ogc)网站地图上下文格式/文书。不同的模块能够提供网页地图客户端功能以及地名词典客户端、目录客户端或[WFS](#wfs)客户端的功能。
 
 ### IGES
 初始图形交换规范(Initial Graphics Exchange Specification)。一种通用的数据交换格式，用于 [CAD](#cad) 数据的传输。
@@ -2401,7 +2407,7 @@ Informix 数据库。一种关系数据库管理系统。
 交互作用。人-机通信的过程。即系统接收来自终端的输入，进行处理，并把数据（若有的话）返回到终端的过程。
 
 ### Intergraph WMS Viewer
-Intergraph的[WMS](#wms)查看器，便利在[WMS](#bookmark-id-saiou28dryd2)源中储存的地理空间信息的互通。
+Intergraph的[WMS](#wms)查看器，便利在[WMS](#wms)源中储存的地理空间信息的互通。
 
 ### Interior Ring
 内环。多边形内部定义孔的环。内环（也称为孔）表示从多边形中排除的区域，如岛屿多边形内的湖泊。内环的绕行方向与外环相反。
@@ -2527,7 +2533,7 @@ Kalypso模拟平台。一款地理空间建模和仿真的开源应用。它优�
 即Keyhole Markup Language。一种基于XML的格式，用于表达地理注记和可视化，最初为Google Earth开发。KML支持点、线、多边形、3D模型和基于时间的数据。[KMZ](#kmz)是KML的压缩（ZIP）版本。
 
 ### KMZ
-[KML](#kml)文件的压缩(ZIP)版本，通常包含图像、图标和叠加层等关联资源。KMZ文件比KML文件更小且更易于分发，常与Google Earth一起使用。
+[KML](#kml)文件的压缩（ZIP）版本，通常包含图像、图标和叠加层等关联资源。KMZ文件比KML文件更小且更易于分发，常与Google Earth一起使用。
 
 ### Kosmo
 Kosmo用Java程序语言执行，在[JUMP](#bookmark-id-29ae72984d45)下开发，有一个长的序列关于知识和免费代码库，如[Geotools](#bookmark-kix-bqk1fsvuggqo)和[JTS](#bookmark-id-41317d276c20)，在自由软件项目中应用广泛。也有来自其它自由软件项目的要素。Kosmo用于Windows和Linux操作系统。
@@ -2557,6 +2563,9 @@ Kosmo用Java程序语言执行，在[JUMP](#bookmark-id-29ae72984d45)下开发�
 
 ### LAS/ADAPS
 土地分析系统/AVHRR数据采集与处理系统(Land Analysis System/AVHRR Data Acquisition and Processing System)。
+
+### LAS/LAZ
+LAS是用于交换3D点云数据的公共文件格式，常用于LIDAR数据。LAZ是使用无损压缩的压缩版本。这些文件包含每个点的XYZ坐标、强度、分类和回波信息。
 
 ### Latitude
 纬度。一个点在赤道以北或以南的角距离，以度为单位从-90（南极）到+90（北极）。等纬度线称为纬线。一度纬度大约为111公里。参看[latitude-longitude](#latitude-longitude)。
@@ -2719,7 +2728,10 @@ LX查看器，是一个允许你打开、查看、打印DWG或[DXF](#bookmark-id
 地图到页面变换。对图页进行定位和比例缩放的过程，控制地图坐标转换成显示器或绘图仪页面上的图形。
 
 ### Mapbender
-Mapbender客户端套件软件包提供用户界面以显示、导航和查询[OGC](#ogc) [WMS](#bookmark-id-saiou28dryd2)适配地图服务。Mapbender客户端套件还含有用户和组管理端口，并且提供使用网页地图服务存取地图的功能。
+Mapbender客户端套件软件包提供用户界面以显示、导航和查询[OGC](#ogc) [WMS](#wms)适配地图服务。Mapbender客户端套件还含有用户和组管理端口，并且提供使用网页地图服务存取地图的功能。
+
+### Mapbox Style Specification
+Mapbox样式规范。一种基于JSON的格式，用于定义使用Mapbox GL或MapLibre GL渲染的地图的视觉外观。该规范定义了矢量和栅格数据渲染的数据源、图层、表达式和样式属性。
 
 ### MapInfo
 地图信息系统。MapInfo Professional 是 MapInfo 公司开发的桌面地图信息系统，可在客户机/服务器环境下实现电子地图的显示、管理、建立和修改，以及地图对象与关系数据库记录的双向查询和专题制图。
@@ -2798,7 +2810,7 @@ Mapbender客户端套件软件包提供用户界面以显示、导航和查询[O
 MicroStation 软件。美国 Intergraph 公司开发的地理信息系统与计算机辅助设计软件。
 
 ### minimum bounding rectangle
-最小限定矩形。在(x,y)坐标系中，由两组数据——xmin、ymin及xmax、ymax——来定位的矩形，它为[coverage](#bookmark-id-lmhncfnw0awq)定义了一个地理特征或地理数据集。
+最小限定矩形。在(x,y)坐标系中，由两组数据——xmin、ymin及xmax、ymax——来定位的矩形，它为[coverage](#coverage)定义了一个地理特征或地理数据集。
 
 ### minimum mapping units
 最小制图单元。对一个给定的比例尺，使其狭长地物表现为一条线，小块面域表现为一个点的尺寸和度。如，当河流宽度小于0.1英寸时表现为一条线，边长小于0.125英寸的多边形表现为一个点。
@@ -2837,7 +2849,7 @@ monoGIS的现阶段目标是于mono平台提供全新完整的[GIS](#gis)。
 一种用于控制的硬件设备，用于与计算机终端交互或从数字化仪上输入数据。
 
 ### Mozilla SVG Project
-Mozilla的SVG实现，是一个原生的[SVG](#bookmark-id-xw2prpaiu4kj)实现。它不同于插件形式的SVG查看器，如Adobe查看器（当年最流行的SVG查看器）。又见[Croczilla](#bookmark-id-307e6936b377)。
+Mozilla的SVG实现，是一个原生的[SVG](#bookmark-id-xw2prpaiu4kj)实现。它不同于插件形式的SVG查看器，如Adobe查看器（当年最流行的SVG查看器）。又见[Croczilla](#croczilla)。
 
 ### MP2KML
 MP2KML将.mp文件(Garmin IMG地图文件的开放替代格式)转换为.kml文件(Google Earth的开放格式)。
@@ -2902,7 +2914,7 @@ NCAR图形。是一个基于Fortran和C的科学可视化软件包。
 是ARC/INFO的软件产品，它通过线性网进行地址匹配，地理编码，定位，选择路线以及路径查找。
 
 ### NetCDF
-一组用于面向数组的科学数据的软件库和自描述、机器无关的数据格式。在[GIS](#gis)中，NetCDF常用于气候数据、海洋观测和其他多维环境数据集。
+网络通用数据格式(Network Common Data Form).一组用于面向数组的科学数据的软件库和自描述、机器无关的数据格式。在[GIS](#gis)中，NetCDF常用于气候数据、海洋观测和其他多维环境数据集。
 
 ### NetMaps
 一个Java小程序，允许在任何启用了Java的浏览器上看矢量地图。NetMaps可以加载和显示[ArcInfo](#bookmark-kix-oi7q1mqb85n)的shape文件（SHP/DBF）和[MapInfo](#mapinfo)的MIF/MID文件。
@@ -2980,7 +2992,7 @@ Nunaliit框架旨在使网际地图制造——讲述故事和探索空间、时
 开放数据库互连(Open Database Connectivity)。用于与微软开发的数据库管理系统通信的标准应用程序接口。
 
 ### OGC
-开放地理空间协会(Open Geospatial Consortium或Open GIS Consortium)。由软件商、学院、政府机构、顾问和软件集成人员组成的群体，致力于开放系统地学处理，他们的首要目标是形成一个开放地理数据交互处理规范（OpenGIS）。OGC标准包括[WMS](#wms)、[WFS](#bookmark-id-qjytct2hagmj)、WCS、[GeoPackage](#geopackage)、[GML](#gml)等众多广泛采用的规范，用于实现[GIS](#gis)系统之间的互操作性。
+开放地理空间协会(Open Geospatial Consortium或Open GIS Consortium)。由软件商、学院、政府机构、顾问和软件集成人员组成的群体，致力于开放系统地学处理，他们的首要目标是形成一个开放地理数据交互处理规范（OpenGIS）。OGC标准包括[WMS](#wms)、[WFS](#wfs)、WCS、[GeoPackage](#geopackage)、[GML](#gml)等众多广泛采用的规范，用于实现[GIS](#gis)系统之间的互操作性。
 
 ### OGCConnector
 OGC连接器。是一个开源ArcIMS服务连接，由位于密苏里州罗拉的美国地质调查局中部大陆测绘中心开发。OGCConnector工具支持[OGC](#ogc) [SLD](#bookmark-id-d8vs1q8tyxb)格式，正确掌握重投影需求，由于它可以连接ArcIMS服务连接器，维护相同的证明需要ArcIMS Servlet认证。
@@ -3077,7 +3089,7 @@ OD矩阵。显示所有起点和终点位置对之间旅行距离或时间的表
 由[OSF](#bookmark-id-4mgy62s6oesz)开发的用于UNIX工作站环境下的工业标准图形用户接口。
 
 ### osgPlanet
-一个在OpenSceneGraph、libwms、[OSSIM](#bookmark-id-6f0c3a16496e)之上建立的三维地理空间查看器。灵感来自BlueMarbleViewer，osgPlanet扩展空间查看，在网络上获得本地地理格式、高程数据集，和[OGC](#ogc)的[WMS](#bookmark-id-saiou28dryd2)接口。 osgPlanet是一个C++库，包含了作为示范的osgplanetviewer。
+一个在OpenSceneGraph、libwms、[OSSIM](#bookmark-id-6f0c3a16496e)之上建立的三维地理空间查看器。灵感来自BlueMarbleViewer，osgPlanet扩展空间查看，在网络上获得本地地理格式、高程数据集，和[OGC](#ogc)的[WMS](#wms)接口。 osgPlanet是一个C++库，包含了作为示范的osgplanetviewer。
 
 <a id="bookmark-id-y1t58xrhwyt5"></a>
 
@@ -3239,7 +3251,7 @@ PostGIS向PostgreSQL对象关系型数据库添加了地理对象支持。其结
 模仿ArcIMS4的Python地图脚本应用。启迪于refraction.net的Perl IMS模拟器。
 
 ### PyOGCLib
-PyOGCLib旨在制定和分发一个基于Python的OpenGIS规范实施库，特别是[WMS](#bookmark-id-saiou28dryd2)和[WFS](#bookmark-id-qjytct2hagmj)。
+PyOGCLib旨在制定和分发一个基于Python的OpenGIS规范实施库，特别是[WMS](#wms)和[WFS](#wfs)。
 
 <a id="bookmark-id-wgjpwdecp26z"></a>
 
@@ -3260,7 +3272,7 @@ Linux最好用的[CAD](#cad)。
 量子地理信息系统，简称QGIS。可运行于Linux、Unix、Mac OSX和Windows，是一款[GIS](#gis)软件，支持矢量、栅格和数据库格式。
 
 ### QuickWMS
-JavaScript类，用于创建网页地图客户端和[WMS](#bookmark-id-saiou28dryd2)端口，遵守OpenGIS网页地图规范（0.7至1.1版本）。
+JavaScript类，用于创建网页地图客户端和[WMS](#wms)端口，遵守OpenGIS网页地图规范（0.7至1.1版本）。
 
 ## [R]
 <a id="bookmark-id-8p1iu52k9mb5"></a>
@@ -3397,7 +3409,7 @@ Shore项目的目标是设计、实施和评价一个持久化对象系统，服
 高精度、超高性能的NTv2数据变换和投影实用工具，读写shape文件。
 
 ### Simple Map Client
-简单地图客户端。是允许浏览OpenGIS [WMS](#bookmark-id-saiou28dryd2)的Java应用。
+简单地图客户端。是允许浏览OpenGIS [WMS](#wms)的Java应用。
 
 ### Simple Map Server
 简单地图服务器。生产符合OpenGIS1.0.0和1.1规范的地理图片。
@@ -3628,7 +3640,7 @@ Triangle产生确切的Delaunay三角网、约束Delaunay三角网、控制Delau
 
 ## [U]
 ### uDig
-一个开源空间数据查看器/编辑器，对OpenGIS标准，关于互联网[GIS](#gis)、[WMS](#bookmark-id-saiou28dryd2)和[WFS](#bookmark-id-qjytct2hagmj)有特别的增强。uDig将提供一个一般的java平台来用开源组件建设空间应用。
+一个开源空间数据查看器/编辑器，对OpenGIS标准，关于互联网[GIS](#gis)、[WMS](#wms)和[WFS](#wfs)有特别的增强。uDig将提供一个一般的java平台来用开源组件建设空间应用。
 
 ### Union
 联合。一种叠加操作，将两个要素图层的几何合并为单个输出，保留两个输入的所有区域。要素重叠处，结果包含两个图层的合并属性。非重叠区域保留其原始属性。
@@ -3658,6 +3670,9 @@ Triangle产生确切的Delaunay三角网、约束Delaunay三角网、控制Delau
 
 ### Vector Data
 矢量数据。以离散几何对象（点、线和多边形）及其关联属性表示的地理数据。矢量数据以坐标形式存储，非常适合表示具有明确边界的要素，如道路、建筑物和行政区域。
+
+### Vector Tiles
+矢量瓦片。以瓦片格式传输的包含矢量几何而非预渲染图像的地理数据包。矢量瓦片支持客户端样式化、平滑缩放和高效数据传输。Mapbox矢量瓦片（MVT）规范是最常见的格式。
 
 ### Vertex
 顶点。组成几何一部分的单个坐标点。顶点是线串和多边形的构建块。移动、添加或删除顶点会改变几何的形状。顶点与节点不同，它不一定意味着连通性。
@@ -3719,8 +3734,6 @@ WAILI小波变换库。它包括一些基于小波的基本图像处理任务进
 ### Web Map
 网络地图。通过网络浏览器传递和交互的地图。网络地图通常使用JavaScript库（如Leaflet、[OpenLayers](#openlayers)或MapLibre GL）来渲染交互式、可缩放的地图，包含多个数据图层和用户控件。
 
-<a id="bookmark-id-qjytct2hagmj"></a>
-
 ### Web Mercator
 Web墨卡托。几乎所有网络地图瓦片服务使用的墨卡托投影变体（EPSG:3857）。Web墨卡托将[WGS 84](#wgs-84)椭球体视为球体以加快计算。它覆盖大约-85.06到85.06度的纬度范围，产生方形瓦片网格。
 
@@ -3737,7 +3750,8 @@ Web墨卡托。几乎所有网络地图瓦片服务使用的墨卡托投影变�
 ### WinDisp
 一个公有领域易用的软件包，来显示和分析卫星图像、地图和相关数据库，重点是粮食安全预警。WinDisp最初是粮农组织全球信息和预警系统。
 
-<a id="bookmark-id-saiou28dryd2"></a>
+### WKB
+知名二进制(Well-Known Binary)。由[OGC](#ogc)简单要素规范定义的几何对象的二进制表示。WKB是[WKT](#wkt)的紧凑、机器可读对应形式，被空间数据库内部用于高效的几何存储和传输。
 
 ### WKT
 知名文本字符串(Well-Known Text)。一种用于表示矢量几何对象和坐标参考系的文本标记语言。WKT以人类可读的字符串表示几何，如`POINT (0 0)`或`POLYGON ((0 0, 1 0, 1 1, 0 1, 0 0))`。广泛用于空间数据库中。
