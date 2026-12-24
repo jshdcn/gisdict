@@ -60,6 +60,7 @@ body {
 
 /* drawer */
 .drawer {
+  transition: transform 0.18s ease;
   position: fixed;
   top: 64px;
   bottom: 0;
@@ -71,6 +72,14 @@ body {
   z-index: 15;
 }
 .drawer-inner { padding: 14px 0 40px; }
+
+body.collapsed .drawer { transform: translateX(-100%); }
+
+.content {
+  margin-left: 232px;
+  transition: margin-left 0.18s ease;
+}
+body.collapsed .content { margin-left: 0; }
 
 .nav-item {
   display: block;
@@ -183,7 +192,12 @@ article.single .def {
 
 @media (max-width: 900px) {
   .bar { height: 56px; padding: 0 16px; }
-  .drawer { top: 56px; width: 200px; }
+  .drawer {
+    top: 56px;
+    width: 232px;
+    box-shadow: 0 0 26px rgba(0, 0, 0, 0.14);
+  }
+  .content { margin-left: 0; }
   main { padding: 0 22px 80px; }
   h1.center { font-size: 34px; margin-top: 40px; }
   p.terms, .def, .entry h3 { font-size: 16px; }
