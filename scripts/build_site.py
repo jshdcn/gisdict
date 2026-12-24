@@ -194,7 +194,7 @@ def page(title: str, body: str, base: str, sections: list[Section], active: str 
 <div class="content">
 <main>
 {body}
-<footer class="site-foot"><a href="{base}/license/">This site is open source</a>. <a href="{REPO}/edit/main/dictionary.md">Improve this page</a>.</footer>
+<footer class="site-foot">This site is <a href="{base}/license/">open source</a>. <a href="{REPO}/edit/main/dictionary.md">Improve this page</a>.</footer>
 </main>
 </div>
 <script>
