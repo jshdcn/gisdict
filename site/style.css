@@ -115,8 +115,15 @@ hr.rule {
   font-weight: 700;
   letter-spacing: 0.02em;
 }
-.group h2 a { color: var(--ink); text-decoration: none; }
-.group h2 a:hover { color: var(--head); }
+.group h2 a {
+  color: var(--link);
+  text-decoration: none;
+}
+.group h2 a:hover {
+  color: var(--head);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
 
 p.terms {
   margin: 0;
