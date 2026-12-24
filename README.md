@@ -2,12 +2,24 @@
 
 This project maintains the Chinese-English GIS dictionary and its editorial rules.
 
+## Web version
+
+The dictionary is also published as a static site: <https://jshdcn.github.io/gisdict/>
+
+- `/` - index of all sections, terms only
+- `/a` - one page per letter/number section, every term with its definition
+- `/a/ansi` - one page per term
+
+The site is generated from `dictionary.md` by `scripts/build_site.py` and deployed by `.github/workflows/pages.yml` on every push to `main`. Edit `dictionary.md` or `site/style.css`; do not edit the generated HTML.
+
 ## Files
 
 - `dictionary.md` - dictionary content
 - `docs/editorial-guidelines.md` - GIS dictionary editorial rules
 - `scripts/check_editorial_rules.py` - editorial-rule validator
 - `tests/test_editorial_rules.py` - validator tests
+- `site/style.css` - stylesheet for the web version
+- `scripts/build_site.py` - static-site generator
 
 ## Validate
 
