@@ -194,7 +194,7 @@ def page(title: str, body: str, base: str, sections: list[Section], active: str 
 <div class="content">
 <main>
 {body}
-<footer class="site-foot">This site is open source. <a href="{REPO}/edit/main/dictionary.md">Improve this page</a>.</footer>
+<footer class="site-foot"><a href="{base}/license/">This site is open source</a>. <a href="{REPO}/edit/main/dictionary.md">Improve this page</a>.</footer>
 </main>
 </div>
 <script>
@@ -274,11 +274,29 @@ def build(source: Path, out: Path, base: str) -> None:
             page(f"{t.title} · {SITE_TITLE}", body, base, sections, active=t.section), encoding="utf-8"
         )
 
+    # license page
+    lic_path = Path(__file__).resolve().parent.parent / "LICENSE"
+    if lic_path.exists():
+        paras = [x.strip() for x in lic_path.read_text(encoding="utf-8").split("\n\n") if x.strip()]
+        head = paras[0]
+        rest = paras[1:]
+        html_parts = []
+        for i, para in enumerate(rest):
+            cls = ' class="license-sub"' if i == 0 and para.startswith("（") else ""
+            html_parts.append(f"<p{cls}>{html.escape(para)}</p>")
+        body = (
+            f'<h1 class="center">{html.escape(head)}</h1>\n<hr class="rule">\n'
+            f'<article class="license">\n' + "\n".join(html_parts) + "\n</article>"
+        )
+        d = out / "license"
+        d.mkdir(parents=True, exist_ok=True)
+        (d / "index.html").write_text(page(f"{head} · {SITE_TITLE}", body, base, sections), encoding="utf-8")
+
     # stylesheet
     css = Path(__file__).resolve().parent.parent / "site" / "style.css"
     shutil.copyfile(css, out / "style.css")
 
-    print(f"生成 {len(terms)} 个词条页、{len(sections)} 个词头页、1 个索引页 -> {out}")
+    print(f"生成 {len(terms)} 个词条页、{len(sections)} 个词头页、1 个索引页、1 个 license 页 -> {out}")
 
 
 def main() -> int:

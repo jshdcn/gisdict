@@ -220,3 +220,6 @@ article.single .def {
 math { font-size: 1.15em; }
 mtext { font-family: inherit; }
 
+article.license { max-width: 720px; margin: 0 auto; }
+article.license p { margin: 0 0 1em; text-align: justify; }
+article.license p.license-sub { color: #586069; margin-bottom: 1.6em; }
