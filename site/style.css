@@ -1,9 +1,17 @@
 :root {
-  --ink: #202124;
+  --ink: #24292e;
   --muted: #6b7075;
   --head: #156b8a;
   --line: #e6e8ea;
   --sep: #b8bec4;
+}
+
+a {
+  color: #0366d6;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
 }
 
 * { box-sizing: border-box; }
@@ -124,9 +132,6 @@ hr.rule {
   font-weight: 700;
   letter-spacing: 0.02em;
 }
-.group h2 a {
-  text-decoration: none;
-}
 .group h2 a:hover {
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -147,12 +152,6 @@ p.terms {
 .ti:last-child::after { content: ""; margin: 0; }
 
 
-p.terms a {
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
-
 .colophon {
   margin-top: 64px;
   color: var(--muted);
@@ -172,13 +171,11 @@ article { margin-top: 44px; }
   font-weight: 400;
   line-height: 1.6;
 }
-.entry h3 a { text-decoration: none; }
 .entry h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
 .def { font-size: 16px; line-height: 1.95; overflow-wrap: anywhere; }
 .def p { margin: 0; }
 .def p + p { margin-top: 14px; }
-.def a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 
 article.single { margin-top: 46px; }
 
@@ -195,13 +192,6 @@ article.single .def {
   color: #586069;
   font-size: 16px;
   line-height: 1.5;
-}
-.site-foot a {
-  color: #0366d6;
-  text-decoration: none;
-}
-.site-foot a:hover {
-  text-decoration: underline;
 }
 
 @media (max-width: 900px) {
