@@ -183,22 +183,28 @@ def page(title: str, body: str, base: str, sections: list[Section], active: str 
 </button>
 <a class="brand" href="{base}/">{SITE_TITLE}</a>
 </header>
-<nav class="drawer" id="drawer" hidden>
+<nav class="drawer" id="drawer">
 <div class="drawer-inner">
 <a class="nav-item{" is-active" if active == "" else ""}" href="{base}/">目录</a>
 {nav}
 </div>
 </nav>
+<div class="content">
 <main>
 {body}
 </main>
+</div>
 <script>
 (function () {{
-  var b = document.getElementById('burger'), d = document.getElementById('drawer');
-  b.addEventListener('click', function () {{
-    var open = d.hasAttribute('hidden');
-    if (open) {{ d.removeAttribute('hidden'); }} else {{ d.setAttribute('hidden', ''); }}
-    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+  var body = document.body;
+  var burger = document.getElementById('burger');
+  if (window.matchMedia('(max-width: 900px)').matches) {{
+    body.classList.add('collapsed');
+  }}
+  burger.setAttribute('aria-expanded', body.classList.contains('collapsed') ? 'false' : 'true');
+  burger.addEventListener('click', function () {{
+    body.classList.toggle('collapsed');
+    burger.setAttribute('aria-expanded', body.classList.contains('collapsed') ? 'false' : 'true');
   }});
 }})();
 </script>
