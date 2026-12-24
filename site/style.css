@@ -25,7 +25,7 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
     "Microsoft YaHei", "Source Han Sans SC", "Noto Sans CJK SC", sans-serif;
   font-size: 16px;
-  line-height: 1.9;
+  line-height: 1.5;
 }
 
 /* top bar */
@@ -140,7 +140,7 @@ hr.rule {
 p.terms {
   margin: 0;
   font-size: 16px;
-  line-height: 2;
+  line-height: 1.7;
 }
 
 .ti { display: inline-block; white-space: nowrap; }
@@ -169,11 +169,11 @@ article { margin-top: 44px; }
   margin: 0 0 8px;
   font-size: 16px;
   font-weight: 400;
-  line-height: 1.6;
+  line-height: 1.5;
 }
 .entry h3 a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-.def { font-size: 16px; line-height: 1.95; overflow-wrap: anywhere; }
+.def { font-size: 16px; line-height: 1.5; overflow-wrap: anywhere; }
 .def p { margin: 0; }
 .def p + p { margin-top: 14px; }
 
