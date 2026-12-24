@@ -195,7 +195,7 @@ def page(title: str, body: str, base: str, sections: list[Section], active: str 
 <main>
 {body}
 </main>
-<footer class="site-foot"><a href="{REPO}/edit/main/dictionary.md">本站开源，改进这一页</a></footer>
+<footer class="site-foot">本站开源。<a href="{REPO}/edit/main/dictionary.md">改进这一页</a></footer>
 </div>
 <script>
 (function () {{
