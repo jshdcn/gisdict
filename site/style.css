@@ -75,6 +75,9 @@ body {
 body.collapsed .drawer { transform: translateX(-100%); }
 
 .content {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - 64px);
   margin-left: 232px;
   transition: margin-left 0.18s ease;
 }
@@ -92,9 +95,11 @@ body.collapsed .content { margin-left: 0; }
 
 /* main column */
 main {
+  flex: 1;
+  width: 100%;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 0 56px 120px;
+  padding: 0 56px 40px;
 }
 
 h1.center {
@@ -186,6 +191,14 @@ article.single .def {
   padding: 0 0 28px;
 }
 
+.site-foot {
+  width: 100%;
+  max-width: 1280px;
+  margin: auto auto 0;
+  padding: 48px 56px 28px;
+  font-size: 14px;
+}
+
 @media (max-width: 900px) {
   .bar { height: 56px; padding: 0 16px; }
   .drawer {
@@ -194,7 +207,8 @@ article.single .def {
     box-shadow: 0 0 26px rgba(0, 0, 0, 0.14);
   }
   .content { margin-left: 0; }
-  main { padding: 0 22px 80px; }
+  main { padding: 0 22px 40px; }
+  .site-foot { padding: 40px 22px 24px; }
   h1.center { font-size: 34px; margin-top: 40px; }
   p.terms, .def, .entry h3 { font-size: 16px; }
   .group h2 { font-size: 19px; }
@@ -212,3 +226,4 @@ article.single .def {
 }
 math { font-size: 1.15em; }
 mtext { font-family: inherit; }
+

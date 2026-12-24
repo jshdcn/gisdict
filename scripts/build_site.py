@@ -30,6 +30,7 @@ TERM_RE = re.compile(r"^### (.+?)\s*$")
 ANCHOR_RE = re.compile(r'^<a id="([^"]+)"></a>\s*$')
 LINK_RE = re.compile(r"\]\(#([^)]+)\)")
 
+REPO = "https://github.com/jshdcn/gisdict"
 SITE_TITLE = "GIS词典"
 
 
@@ -194,6 +195,7 @@ def page(title: str, body: str, base: str, sections: list[Section], active: str 
 <main>
 {body}
 </main>
+<footer class="site-foot"><a href="{REPO}/edit/main/dictionary.md">本站开源，改进这一页</a></footer>
 </div>
 <script>
 (function () {{
