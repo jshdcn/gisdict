@@ -45,6 +45,7 @@ class Term:
     slug: str
     section: str
     body: list[str] = field(default_factory=list)
+    section_slug: str = ""
 
 
 @dataclass
@@ -132,7 +133,7 @@ def render_math(expr: str, display: bool) -> str:
     return f'<span class="{cls}">{mathml}</span>'
 
 
-def render_body(term: Term, anchors: dict[str, str], base: str) -> str:
+def render_body(term: Term, anchors: dict[str, str], slug_section: dict[str, str], base: str) -> str:
     text = "\n".join(term.body).strip()
     if not text:
         return ""
@@ -152,7 +153,7 @@ def render_body(term: Term, anchors: dict[str, str], base: str) -> str:
     def repl(m: re.Match[str]) -> str:
         target = m.group(1)
         slug = target if target not in anchors else anchors[target]
-        return f"]({base}/t/{slug}/)"
+        return f"]({base}/{slug_section[slug]}/{slug}/)"
 
     text = LINK_RE.sub(repl, text)
     text = text.replace("\\&", "&")
@@ -165,7 +166,7 @@ def render_body(term: Term, anchors: dict[str, str], base: str) -> str:
 
 def page(title: str, body: str, base: str, sections: list[Section], active: str = "") -> str:
     nav = "\n".join(
-        f'<a class="nav-item{" is-active" if s.label == active else ""}" href="{base}/h/{s.slug}/">[{html.escape(s.label)}]</a>'
+        f'<a class="nav-item{" is-active" if s.label == active else ""}" href="{base}/{s.slug}/">[{html.escape(s.label)}]</a>'
         for s in sections
     )
     return f"""<!DOCTYPE html>
@@ -211,6 +212,10 @@ def build(source: Path, out: Path, base: str) -> None:
     sections = parse(source)
     anchors: dict[str, str] = parse.anchors  # type: ignore[attr-defined]
     terms = [t for s in sections for t in s.terms]
+    slug_section = {t.slug: s.slug for s in sections for t in s.terms}
+    for s in sections:
+        for t in s.terms:
+            t.section_slug = s.slug  # type: ignore[attr-defined]
 
     if out.exists():
         shutil.rmtree(out)
@@ -220,11 +225,11 @@ def build(source: Path, out: Path, base: str) -> None:
     blocks = []
     for s in sections:
         links = "".join(
-            f'<span class="ti"><a href="{base}/t/{t.slug}/">{html.escape(t.title)}</a></span>'
+            f'<span class="ti"><a href="{base}/{s.slug}/{t.slug}/">{html.escape(t.title)}</a></span>'
             for t in s.terms
         )
         blocks.append(
-            f'<section class="group">\n<h2><a href="{base}/h/{s.slug}/">[{html.escape(s.label)}]</a></h2>\n'
+            f'<section class="group">\n<h2><a href="{base}/{s.slug}/">[{html.escape(s.label)}]</a></h2>\n'
             f'<p class="terms">{links}</p>\n</section>'
         )
     body = (
@@ -239,11 +244,11 @@ def build(source: Path, out: Path, base: str) -> None:
         parts = []
         for t in s.terms:
             parts.append(
-                f'<div class="entry">\n<h3><a href="{base}/t/{t.slug}/">{html.escape(t.title)}</a></h3>\n'
-                f'<div class="def">{render_body(t, anchors, base)}</div>\n</div>'
+                f'<div class="entry">\n<h3><a href="{base}/{s.slug}/{t.slug}/">{html.escape(t.title)}</a></h3>\n'
+                f'<div class="def">{render_body(t, anchors, slug_section, base)}</div>\n</div>'
             )
         body = f'<h1 class="center">[{html.escape(s.label)}]</h1>\n<hr class="rule">\n<article>\n' + "\n".join(parts) + "\n</article>"
-        d = out / "h" / s.slug
+        d = out / s.slug
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(
             page(f"[{s.label}] · {SITE_TITLE}", body, base, sections, active=s.label), encoding="utf-8"
@@ -253,9 +258,9 @@ def build(source: Path, out: Path, base: str) -> None:
     for t in terms:
         body = (
             f'<h1 class="center">{html.escape(t.title)}</h1>\n<hr class="rule">\n'
-            f'<article class="single"><div class="def">{render_body(t, anchors, base)}</div></article>'
+            f'<article class="single"><div class="def">{render_body(t, anchors, slug_section, base)}</div></article>'
         )
-        d = out / "t" / t.slug
+        d = out / t.section_slug / t.slug
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(
             page(f"{t.title} · {SITE_TITLE}", body, base, sections, active=t.section), encoding="utf-8"
