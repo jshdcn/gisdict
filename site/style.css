@@ -145,9 +145,9 @@ p.terms {
 
 .ti { display: inline-block; white-space: nowrap; }
 .ti::after {
-  content: "·";
+  content: "-";
   color: var(--sep);
-  margin: 0 0.1em 0 0.5em;
+  margin: 0 0.4em;
 }
 .ti:last-child::after { content: ""; margin: 0; }
 
